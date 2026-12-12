@@ -1,0 +1,641 @@
+district,detail_path,state_mirror,persons_list
+Thane,/census/district/355-thane.html,Maharashtra,11060148
+North Twenty Four Parganas,/census/district/11-north-twenty-four-parganas.html,West Bengal,10009781
+Bangalore,/census/district/242-bangalore.html,Karnataka,9621551
+Pune,/census/district/359-pune.html,Maharashtra,9429408
+Mumbai Suburban,/census/district/356-mumbai-suburban.html,Maharashtra,9356962
+South Twenty Four Parganas,/census/district/17-south-twenty-four-parganas.html,West Bengal,8161961
+Barddhaman,/census/district/9-barddhaman.html,West Bengal,7717563
+Ahmadabad,/census/district/188-ahmadabad.html,Gujarat,7214225
+Murshidabad,/census/district/7-murshidabad.html,West Bengal,7103807
+Jaipur,/census/district/435-jaipur.html,Rajasthan,6626178
+Nashik,/census/district/354-nashik.html,Maharashtra,6107187
+Surat,/census/district/206-surat.html,Gujarat,6081322
+Allahabad,/census/district/546-allahabad.html,Uttar Pradesh,5954391
+Paschim Medinipur,/census/district/18-paschim-medinipur.html,West Bengal,5913457
+Patna,/census/district/82-patna.html,Bihar,5838465
+Hugli,/census/district/12-hugli.html,West Bengal,5519145
+Rangareddy,/census/district/123-rangareddy.html,Andhra Pradesh,5296741
+Nadia,/census/district/10-nadia.html,West Bengal,5167600
+East Godavari,/census/district/131-east-godavari.html,Andhra Pradesh,5154296
+Purbi Champaran,/census/district/56-purbi-champaran.html,Bihar,5099371
+Purba Medinipur,/census/district/19-purba-medinipur.html,West Bengal,5095875
+Guntur,/census/district/134-guntur.html,Andhra Pradesh,4887813
+Haora,/census/district/15-haora.html,West Bengal,4850029
+Muzaffarpur,/census/district/68-muzaffarpur.html,Bihar,4801062
+Belgaum,/census/district/244-belgaum.html,Karnataka,4779661
+Moradabad,/census/district/506-moradabad.html,Uttar Pradesh,4772006
+Ghaziabad,/census/district/511-ghaziabad.html,Uttar Pradesh,4681645
+Nagpur,/census/district/343-nagpur.html,Maharashtra,4653570
+Chennai,/census/district/21-chennai.html,Tamil Nadu,4646732
+Azamgarh,/census/district/562-azamgarh.html,Uttar Pradesh,4613913
+Lucknow,/census/district/528-lucknow.html,Uttar Pradesh,4589838
+Kanpur Nagar,/census/district/535-kanpur-nagar.html,Uttar Pradesh,4581268
+Ahmadnagar,/census/district/360-ahmadnagar.html,Maharashtra,4543159
+Krishna,/census/district/133-krishna.html,Andhra Pradesh,4517398
+Kolkata,/census/district/16-kolkata.html,West Bengal,4496694
+Jaunpur,/census/district/565-jaunpur.html,Uttar Pradesh,4494204
+Madhubani,/census/district/59-madhubani.html,Bihar,4487379
+Sitapur,/census/district/525-sitapur.html,Uttar Pradesh,4483992
+Bareilly,/census/district/521-bareilly.html,Uttar Pradesh,4448359
+Gorakhpur,/census/district/559-gorakhpur.html,Uttar Pradesh,4440895
+Agra,/census/district/517-agra.html,Uttar Pradesh,4418797
+Gaya,/census/district/88-gaya.html,Bihar,4391418
+Solapur,/census/district/364-solapur.html,Maharashtra,4317756
+Visakhapatnam,/census/district/130-visakhapatnam.html,Andhra Pradesh,4290589
+Samastipur,/census/district/73-samastipur.html,Bihar,4261566
+Jalgaon,/census/district/337-jalgaon.html,Maharashtra,4229917
+Chittoor,/census/district/140-chittoor.html,Andhra Pradesh,4174064
+Vadodara,/census/district/200-vadodara.html,Gujarat,4165626
+Muzaffarnagar,/census/district/504-muzaffarnagar.html,Uttar Pradesh,4143512
+Malappuram,/census/district/275-malappuram.html,Kerala,4112920
+Hardoi,/census/district/526-hardoi.html,Uttar Pradesh,4092845
+Anantapur,/census/district/139-anantapur.html,Andhra Pradesh,4081148
+Raipur,/census/district/495-raipur.html,Chhattisgarh,4063872
+Kurnool,/census/district/138-kurnool.html,Andhra Pradesh,4053463
+Mahbubnagar,/census/district/124-mahbubnagar.html,Andhra Pradesh,4053028
+Kheri,/census/district/524-kheri.html,Uttar Pradesh,4021243
+Kancheepuram,/census/district/22-kancheepuram.html,Tamil Nadu,3998252
+Maldah,/census/district/6-maldah.html,West Bengal,3988845
+Saran,/census/district/71-saran.html,Bihar,3951862
+Hyderabad,/census/district/122-hyderabad.html,Andhra Pradesh,3943323
+Darbhanga,/census/district/67-darbhanga.html,Bihar,3937385
+West Godavari,/census/district/132-west-godavari.html,Andhra Pradesh,3936966
+Vellore,/census/district/23-vellore.html,Tamil Nadu,3936331
+Pashchim Champaran,/census/district/55-pashchim-champaran.html,Bihar,3935042
+Kolhapur,/census/district/368-kolhapur.html,Maharashtra,3876001
+Jalpaiguri,/census/district/2-jalpaiguri.html,West Bengal,3872846
+Rajkot,/census/district/190-rajkot.html,Gujarat,3804558
+Sultanpur,/census/district/550-sultanpur.html,Uttar Pradesh,3797117
+Karimnagar,/census/district/120-karimnagar.html,Andhra Pradesh,3776269
+Thiruvallur,/census/district/20-thiruvallur.html,Tamil Nadu,3728104
+Aurangabad,/census/district/353-aurangabad.html,Maharashtra,3701282
+Jodhpur,/census/district/438-jodhpur.html,Rajasthan,3687165
+Bijnor,/census/district/505-bijnor.html,Uttar Pradesh,3682713
+Budaun,/census/district/520-budaun.html,Uttar Pradesh,3681896
+Varanasi,/census/district/568-varanasi.html,Uttar Pradesh,3676841
+Alwar,/census/district/429-alwar.html,Rajasthan,3674179
+Aligarh,/census/district/514-aligarh.html,Uttar Pradesh,3673889
+North West Delhi,/census/district/168-north-west-delhi.html,Delhi,3656539
+Ghazipur,/census/district/566-ghazipur.html,Uttar Pradesh,3620268
+Bankura,/census/district/13-bankura.html,West Bengal,3596674
+Kushinagar,/census/district/560-kushinagar.html,Uttar Pradesh,3564544
+Ganjam,/census/district/412-ganjam.html,Orissa,3529031
+Warangal,/census/district/126-warangal.html,Andhra Pradesh,3512576
+Birbhum,/census/district/8-birbhum.html,West Bengal,3502404
+Bulandshahar,/census/district/513-bulandshahar.html,Uttar Pradesh,3499171
+Ludhiana,/census/district/594-ludhiana.html,Punjab,3498739
+Vaishali,/census/district/72-vaishali.html,Bihar,3495021
+Nalgonda,/census/district/125-nalgonda.html,Andhra Pradesh,3488809
+Bahraich,/census/district/551-bahraich.html,Uttar Pradesh,3487731
+Salem,/census/district/28-salem.html,Tamil Nadu,3482056
+Saharanpur,/census/district/503-saharanpur.html,Uttar Pradesh,3466382
+Viluppuram,/census/district/27-viluppuram.html,Tamil Nadu,3458873
+Coimbatore,/census/district/32-coimbatore.html,Tamil Nadu,3458045
+Meerut,/census/district/509-meerut.html,Uttar Pradesh,3443689
+Gonda,/census/district/554-gonda.html,Uttar Pradesh,3433919
+Sitamarhi,/census/district/58-sitamarhi.html,Bihar,3423574
+Rae Bareli,/census/district/529-rae-bareli.html,Uttar Pradesh,3405559
+Prakasam,/census/district/135-prakasam.html,Andhra Pradesh,3397448
+Nanded,/census/district/349-nanded.html,Maharashtra,3361292
+Durg,/census/district/494-durg.html,Chhattisgarh,3343872
+Siwan,/census/district/70-siwan.html,Bihar,3330464
+Nagaur,/census/district/437-nagaur.html,Rajasthan,3307743
+Thiruvananthapuram,/census/district/284-thiruvananthapuram.html,Kerala,3301427
+Ernakulam,/census/district/278-ernakulam.html,Kerala,3282388
+Indore,/census/district/306-indore.html,Madhya Pradesh,3276697
+Purnia,/census/district/63-purnia.html,Bihar,3264619
+Barabanki,/census/district/547-barabanki.html,Uttar Pradesh,3260699
+Ballia,/census/district/564-ballia.html,Uttar Pradesh,3239774
+Pratapgarh,/census/district/544-pratapgarh.html,Uttar Pradesh,3209141
+Thrissur,/census/district/277-thrissur.html,Kerala,3121200
+Banaskantha,/census/district/183-banaskantha.html,Gujarat,3120506
+Unnao,/census/district/527-unnao.html,Uttar Pradesh,3108367
+Deoria,/census/district/561-deoria.html,Uttar Pradesh,3100946
+Kozhikode,/census/district/274-kozhikode.html,Kerala,3086293
+Mumbai City,/census/district/357-mumbai-city.html,Maharashtra,3085411
+Tirunelveli,/census/district/50-tirunelveli.html,Tamil Nadu,3077233
+Katihar,/census/district/64-katihar.html,Bihar,3071029
+Udaipur,/census/district/455-udaipur.html,Rajasthan,3068420
+Madurai,/census/district/45-madurai.html,Tamil Nadu,3038252
+Bhagalpur,/census/district/76-bhagalpur.html,Bihar,3037766
+Medak,/census/district/121-medak.html,Andhra Pradesh,3033288
+Uttar Dinajpur,/census/district/4-uttar-dinajpur.html,West Bengal,3007134
+Shahjahanpur,/census/district/523-shahjahanpur.html,Uttar Pradesh,3006538
+Satara,/census/district/365-satara.html,Maharashtra,3003741
+Mysore,/census/district/263-mysore.html,Karnataka,3001127
+Begusarai,/census/district/74-begusarai.html,Bihar,2970541
+Sri Potti Sriramulu Nellore,/census/district/136-sri-potti-sriramulu-nellore.html,Andhra Pradesh,2963557
+Rohtas,/census/district/86-rohtas.html,Bihar,2959918
+Puruliya,/census/district/14-puruliya.html,West Bengal,2930115
+Ranchi,/census/district/113-ranchi.html,Jharkhand,2914253
+Amravati,/census/district/341-amravati.html,Maharashtra,2888445
+YSR,/census/district/137-ysr.html,Andhra Pradesh,2882469
+Bhavnagar,/census/district/195-bhavnagar.html,Gujarat,2880365
+Nalanda,/census/district/81-nalanda.html,Bihar,2877653
+Nagaon,/census/district/162-nagaon.html,Assam,2823768
+Sangli,/census/district/369-sangli.html,Maharashtra,2822143
+Koch Bihar,/census/district/3-koch-bihar.html,West Bengal,2819086
+Araria,/census/district/61-araria.html,Bihar,2811569
+Palakkad,/census/district/276-palakkad.html,Kerala,2809934
+Khammam,/census/district/127-khammam.html,Andhra Pradesh,2797370
+Yavatmal,/census/district/348-yavatmal.html,Maharashtra,2772348
+Junagadh,/census/district/193-junagadh.html,Gujarat,2743082
+Adilabad,/census/district/118-adilabad.html,Andhra Pradesh,2741239
+South Delhi,/census/district/176-south-delhi.html,Delhi,2731929
+Bhojpur,/census/district/83-bhojpur.html,Bihar,2728407
+Tiruchirappalli,/census/district/36-tiruchirappalli.html,Tamil Nadu,2722290
+Srikakulam,/census/district/128-srikakulam.html,Andhra Pradesh,2703114
+Maharajganj,/census/district/558-maharajganj.html,Uttar Pradesh,2684703
+Dhanbad,/census/district/96-dhanbad.html,Jharkhand,2684487
+Tumkur,/census/district/267-tumkur.html,Karnataka,2678980
+Sikar,/census/district/436-sikar.html,Rajasthan,2677333
+Bilaspur,/census/district/491-bilaspur.html,Chhattisgarh,2663629
+Kollam,/census/district/283-kollam.html,Kerala,2635375
+Raigarh,/census/district/358-raigarh.html,Maharashtra,2634200
+Fatehpur,/census/district/543-fatehpur.html,Uttar Pradesh,2632733
+Cuttack,/census/district/405-cuttack.html,Orissa,2624470
+Cuddalore,/census/district/39-cuddalore.html,Tamil Nadu,2605914
+Barmer,/census/district/440-barmer.html,Rajasthan,2603751
+Buldana,/census/district/338-buldana.html,Maharashtra,2586258
+Bid,/census/district/361-bid.html,Maharashtra,2585049
+Ajmer,/census/district/444-ajmer.html,Rajasthan,2583052
+Gulbarga,/census/district/256-gulbarga.html,Karnataka,2566326
+Gopalganj,/census/district/69-gopalganj.html,Bihar,2562012
+Siddharth Nagar,/census/district/555-siddharth-nagar.html,Uttar Pradesh,2559297
+Nizamabad,/census/district/119-nizamabad.html,Andhra Pradesh,2551335
+Bharatpur,/census/district/430-bharatpur.html,Rajasthan,2548462
+Mathura,/census/district/516-mathura.html,Uttar Pradesh,2547184
+West Delhi,/census/district/174-west-delhi.html,Delhi,2543243
+Aurangabad,/census/district/87-aurangabad.html,Bihar,2540073
+Kannur,/census/district/272-kannur.html,Kerala,2523003
+Mayurbhanj,/census/district/400-mayurbhanj.html,Orissa,2519738
+Firozabad,/census/district/518-firozabad.html,Uttar Pradesh,2498156
+Mirzapur,/census/district/570-mirzapur.html,Uttar Pradesh,2496970
+Amritsar,/census/district/602-amritsar.html,Punjab,2490656
+Tiruppur,/census/district/33-tiruppur.html,Tamil Nadu,2479052
+Faizabad,/census/district/548-faizabad.html,Uttar Pradesh,2470996
+Tiruvannamalai,/census/district/26-tiruvannamalai.html,Tamil Nadu,2464875
+Basti,/census/district/556-basti.html,Uttar Pradesh,2464464
+Jabalpur,/census/district/318-jabalpur.html,Madhya Pradesh,2463289
+Latur,/census/district/362-latur.html,Maharashtra,2454196
+Bellary,/census/district/245-bellary.html,Karnataka,2452595
+Giridih,/census/district/99-giridih.html,Jharkhand,2445474
+Sabarkantha,/census/district/186-sabarkantha.html,Gujarat,2428589
+Bhilwara,/census/district/447-bhilwara.html,Rajasthan,2408523
+Thanjavur,/census/district/42-thanjavur.html,Tamil Nadu,2405890
+Ambedkar Nagar,/census/district/549-ambedkar-nagar.html,Uttar Pradesh,2397888
+PanchMahal,/census/district/198-panchmahal.html,Gujarat,2390776
+Sagar,/census/district/294-sagar.html,Madhya Pradesh,2378458
+Bhopal,/census/district/311-bhopal.html,Madhya Pradesh,2371061
+Rewa,/census/district/297-rewa.html,Madhya Pradesh,2365106
+Bikaner,/census/district/426-bikaner.html,Rajasthan,2363937
+Surguja,/census/district/486-surguja.html,Chhattisgarh,2359886
+Vizianagaram,/census/district/129-vizianagaram.html,Andhra Pradesh,2344474
+Rampur,/census/district/507-rampur.html,Uttar Pradesh,2335819
+Baleshwar,/census/district/401-baleshwar.html,Orissa,2320529
+Kheda,/census/district/197-kheda.html,Gujarat,2299885
+Gurdaspur,/census/district/588-gurdaspur.html,Punjab,2298323
+Purbi Singhbhum,/census/district/111-purbi-singhbhum.html,Jharkhand,2293919
+South West Delhi,/census/district/175-south-west-delhi.html,Delhi,2292958
+Erode,/census/district/30-erode.html,Tamil Nadu,2251744
+Khordha,/census/district/410-khordha.html,Orissa,2251673
+North East Delhi,/census/district/170-north-east-delhi.html,Delhi,2241624
+Supaul,/census/district/60-supaul.html,Bihar,2229076
+Satna,/census/district/296-satna.html,Madhya Pradesh,2228935
+Nawada,/census/district/89-nawada.html,Bihar,2219146
+Mau,/census/district/563-mau.html,Uttar Pradesh,2205968
+Chandrapur,/census/district/347-chandrapur.html,Maharashtra,2204307
+Jalandhar,/census/district/590-jalandhar.html,Punjab,2193590
+Dhar,/census/district/305-dhar.html,Madhya Pradesh,2185793
+Bijapur,/census/district/247-bijapur.html,Karnataka,2177331
+Jamnagar,/census/district/191-jamnagar.html,Gujarat,2160119
+Dindigul,/census/district/34-dindigul.html,Tamil Nadu,2159775
+Balrampur,/census/district/553-balrampur.html,Uttar Pradesh,2148665
+Jhunjhunun,/census/district/428-jhunjhunun.html,Rajasthan,2137045
+Alappuzha,/census/district/281-alappuzha.html,Kerala,2127789
+Dohad,/census/district/199-dohad.html,Gujarat,2127086
+Sundargarh,/census/district/398-sundargarh.html,Orissa,2093437
+Anand,/census/district/196-anand.html,Gujarat,2092745
+Kachchh,/census/district/182-kachchh.html,Gujarat,2092371
+Chhindwara,/census/district/322-chhindwara.html,Madhya Pradesh,2090922
+Dakshina Kannada,/census/district/252-dakshina-kannada.html,Karnataka,2089649
+Bokaro,/census/district/93-bokaro.html,Jharkhand,2062330
+Dhule,/census/district/336-dhule.html,Maharashtra,2050862
+Churu,/census/district/427-churu.html,Rajasthan,2039547
+Pali,/census/district/443-pali.html,Rajasthan,2037573
+Mahesana,/census/district/185-mahesana.html,Gujarat,2035064
+Banka,/census/district/77-banka.html,Bihar,2034763
+Gwalior,/census/district/288-gwalior.html,Madhya Pradesh,2032036
+Pilibhit,/census/district/522-pilibhit.html,Uttar Pradesh,2031007
+Firozpur,/census/district/596-firozpur.html,Punjab,2029074
+Madhepura,/census/district/65-madhepura.html,Bihar,2001762
+Jhansi,/census/district/537-jhansi.html,Uttar Pradesh,1998603
+Ujjain,/census/district/302-ujjain.html,Madhya Pradesh,1986864
+Kottayam,/census/district/280-kottayam.html,Kerala,1974551
+Ganganagar,/census/district/424-ganganagar.html,Rajasthan,1969168
+Morena,/census/district/286-morena.html,Madhya Pradesh,1965970
+Jalna,/census/district/352-jalna.html,Maharashtra,1959046
+Chandauli,/census/district/567-chandauli.html,Uttar Pradesh,1952756
+Kota,/census/district/452-kota.html,Rajasthan,1951014
+Dhubri,/census/district/148-dhubri.html,Assam,1949258
+Davanagere,/census/district/253-davanagere.html,Karnataka,1945497
+Virudhunagar,/census/district/47-virudhunagar.html,Tamil Nadu,1942288
+Palamu,/census/district/109-palamu.html,Jharkhand,1939869
+Raichur,/census/district/264-raichur.html,Karnataka,1928812
+Sonitpur,/census/district/165-sonitpur.html,Assam,1924110
+Saharsa,/census/district/66-saharsa.html,Bihar,1900661
+Patiala,/census/district/601-patiala.html,Punjab,1895686
+Haridwar,/census/district/586-haridwar.html,Uttarakhand,1890422
+Bagalkot,/census/district/241-bagalkot.html,Karnataka,1889752
+Farrukhabad,/census/district/530-farrukhabad.html,Uttar Pradesh,1885204
+Krishnagiri,/census/district/25-krishnagiri.html,Tamil Nadu,1879809
+West Nimar,/census/district/307-west-nimar.html,Madhya Pradesh,1873046
+Kanniyakumari,/census/district/51-kanniyakumari.html,Tamil Nadu,1870374
+Mainpuri,/census/district/519-mainpuri.html,Uttar Pradesh,1868529
+Sonbhadra,/census/district/571-sonbhadra.html,Uttar Pradesh,1862559
+Dharwad,/census/district/254-dharwad.html,Karnataka,1847023
+Darjiling,/census/district/1-darjiling.html,West Bengal,1846823
+Jyotiba Phule Nagar,/census/district/508-jyotiba-phule-nagar.html,Uttar Pradesh,1840221
+Parbhani,/census/district/351-parbhani.html,Maharashtra,1836086
+Jalor,/census/district/441-jalor.html,Rajasthan,1828730
+Jajapur,/census/district/406-jajapur.html,Orissa,1827192
+Akola,/census/district/339-akola.html,Maharashtra,1813906
+Faridabad,/census/district/227-faridabad.html,Haryana,1809733
+Mandya,/census/district/262-mandya.html,Karnataka,1805769
+Kendujhar,/census/district/399-kendujhar.html,Orissa,1801733
+Banda,/census/district/541-banda.html,Uttar Pradesh,1799410
+Banswara,/census/district/450-banswara.html,Rajasthan,1797485
+Ramabai Nagar,/census/district/534-ramabai-nagar.html,Uttar Pradesh,1796184
+Hassan,/census/district/257-hassan.html,Karnataka,1776421
+Hanumangarh,/census/district/425-hanumangarh.html,Rajasthan,1774692
+Etah,/census/district/572-etah.html,Uttar Pradesh,1774480
+Chhattarpur,/census/district/292-chhattarpur.html,Madhya Pradesh,1762375
+Jamui,/census/district/90-jamui.html,Bihar,1760405
+Surendranagar,/census/district/189-surendranagar.html,Gujarat,1756268
+Shimoga,/census/district/266-shimoga.html,Karnataka,1752753
+Thoothukkudi,/census/district/49-thoothukkudi.html,Tamil Nadu,1750176
+Hisar,/census/district/219-hisar.html,Haryana,1743931
+Cachar,/census/district/144-cachar.html,Assam,1736617
+Hazaribagh,/census/district/102-hazaribagh.html,Jharkhand,1734495
+Namakkal,/census/district/29-namakkal.html,Tamil Nadu,1726601
+Shivpuri,/census/district/290-shivpuri.html,Madhya Pradesh,1726050
+West Tripura,/census/district/457-west-tripura.html,Tripura,1725739
+Sant Kabir Nagar,/census/district/557-sant-kabir-nagar.html,Uttar Pradesh,1715183
+East Delhi,/census/district/171-east-delhi.html,Delhi,1709346
+Buxar,/census/district/84-buxar.html,Bihar,1706352
+Valsad,/census/district/205-valsad.html,Gujarat,1705678
+Bidar,/census/district/246-bidar.html,Karnataka,1703300
+Bhind,/census/district/287-bhind.html,Madhya Pradesh,1703005
+Balaghat,/census/district/324-balaghat.html,Madhya Pradesh,1701698
+Puri,/census/district/411-puri.html,Orissa,1698730
+Dehradun,/census/district/578-dehradun.html,Uttarakhand,1696694
+Barpeta,/census/district/142-barpeta.html,Assam,1693622
+Kishanganj,/census/district/62-kishanganj.html,Bihar,1690400
+Jalaun,/census/district/536-jalaun.html,Uttar Pradesh,1689974
+Dakshin Dinajpur,/census/district/5-dakshin-dinajpur.html,West Bengal,1676276
+Khagaria,/census/district/75-khagaria.html,Bihar,1666886
+Chitradurga,/census/district/251-chitradurga.html,Karnataka,1659456
+Osmanabad,/census/district/363-osmanabad.html,Maharashtra,1657576
+Kannauj,/census/district/531-kannauj.html,Uttar Pradesh,1656616
+Sangrur,/census/district/606-sangrur.html,Punjab,1655169
+Balangir,/census/district/417-balangir.html,Orissa,1648997
+Udham Singh Nagar,/census/district/585-udham-singh-nagar.html,Uttarakhand,1648902
+Nandurbar,/census/district/335-nandurbar.html,Maharashtra,1648295
+Gautam Buddha Nagar,/census/district/512-gautam-buddha-nagar.html,Uttar Pradesh,1648115
+Bhiwani,/census/district/220-bhiwani.html,Haryana,1634445
+Dausa,/census/district/434-dausa.html,Rajasthan,1634409
+Kaimur,/census/district/85-kaimur.html,Bihar,1626384
+Janjgir Champa,/census/district/490-janjgir-champa.html,Chhattisgarh,1619707
+Pudukkottai,/census/district/43-pudukkottai.html,Tamil Nadu,1618345
+Nagapattinam,/census/district/40-nagapattinam.html,Tamil Nadu,1616450
+Ratnagiri,/census/district/366-ratnagiri.html,Maharashtra,1615069
+Kaushambi,/census/district/545-kaushambi.html,Uttar Pradesh,1599596
+Haveri,/census/district/258-haveri.html,Karnataka,1597668
+Hoshiarpur,/census/district/591-hoshiarpur.html,Punjab,1586625
+Etawah,/census/district/532-etawah.html,Uttar Pradesh,1581810
+Sant Ravidas Nagar,/census/district/569-sant-ravidas-nagar.html,Uttar Pradesh,1578213
+Kalahandi,/census/district/419-kalahandi.html,Orissa,1576869
+Betul,/census/district/314-betul.html,Madhya Pradesh,1575362
+Mahamaya Nagar,/census/district/515-mahamaya-nagar.html,Uttar Pradesh,1564708
+Dewas,/census/district/304-dewas.html,Madhya Pradesh,1563715
+Bharuch,/census/district/202-bharuch.html,Gujarat,1551019
+Rajgarh,/census/district/309-rajgarh.html,Madhya Pradesh,1545814
+Chittaurgarh,/census/district/451-chittaurgarh.html,Rajasthan,1544338
+Rajnandgaon,/census/district/493-rajnandgaon.html,Chhattisgarh,1537133
+Kolar,/census/district/260-kolar.html,Karnataka,1536401
+Jammu,/census/district/639-jammu.html,Jammu and Kashmir,1529958
+Kamrup,/census/district/155-kamrup.html,Assam,1517542
+Gurgaon,/census/district/225-gurgaon.html,Haryana,1514432
+Amreli,/census/district/194-amreli.html,Gujarat,1514190
+Shajapur,/census/district/303-shajapur.html,Madhya Pradesh,1512681
+Kangra,/census/district/230-kangra.html,Himachal Pradesh,1510075
+Dharmapuri,/census/district/24-dharmapuri.html,Tamil Nadu,1506843
+Bhadrak,/census/district/402-bhadrak.html,Orissa,1506337
+Karnal,/census/district/213-karnal.html,Haryana,1505324
+Pashchimi Singhbhum,/census/district/110-pashchimi-singhbhum.html,Jharkhand,1502338
+Raigarh,/census/district/488-raigarh.html,Chhattisgarh,1493984
+Deoghar,/census/district/95-deoghar.html,Jharkhand,1492073
+Bargarh,/census/district/394-bargarh.html,Orissa,1481255
+Vidisha,/census/district/310-vidisha.html,Madhya Pradesh,1458875
+Karauli,/census/district/432-karauli.html,Rajasthan,1458248
+Ratlam,/census/district/301-ratlam.html,Madhya Pradesh,1455069
+Sonipat,/census/district/215-sonipat.html,Haryana,1450001
+Tikamgarh,/census/district/291-tikamgarh.html,Madhya Pradesh,1445166
+Kendrapara,/census/district/403-kendrapara.html,Orissa,1440361
+Uttara Kannada,/census/district/269-uttara-kannada.html,Karnataka,1437169
+Kanshiram Nagar,/census/district/573-kanshiram-nagar.html,Uttar Pradesh,1436719
+Tonk,/census/district/445-tonk.html,Rajasthan,1421326
+Bastar,/census/district/499-bastar.html,Chhattisgarh,1413199
+Jhalawar,/census/district/454-jhalawar.html,Rajasthan,1411129
+Gandhinagar,/census/district/187-gandhinagar.html,Gujarat,1391753
+Koppal,/census/district/261-koppal.html,Karnataka,1389920
+Dungarpur,/census/district/449-dungarpur.html,Rajasthan,1388552
+Bathinda,/census/district/599-bathinda.html,Punjab,1388525
+Barwani,/census/district/308-barwani.html,Madhya Pradesh,1385881
+Koraput,/census/district/422-koraput.html,Orissa,1379647
+Auraiya,/census/district/533-auraiya.html,Uttar Pradesh,1379545
+Seoni,/census/district/323-seoni.html,Madhya Pradesh,1379131
+Munger,/census/district/78-munger.html,Bihar,1367765
+Ramanathapuram,/census/district/48-ramanathapuram.html,Tamil Nadu,1353445
+Patan,/census/district/184-patan.html,Gujarat,1343734
+Mandsaur,/census/district/300-mandsaur.html,Madhya Pradesh,1340411
+Sivaganga,/census/district/44-sivaganga.html,Tamil Nadu,1339101
+Sawai Madhopur,/census/district/433-sawai-madhopur.html,Rajasthan,1335551
+Jind,/census/district/216-jind.html,Haryana,1334152
+Raisen,/census/district/313-raisen.html,Madhya Pradesh,1331597
+Navsari,/census/district/204-navsari.html,Gujarat,1329672
+Tinsukia,/census/district/166-tinsukia.html,Assam,1327929
+Dibrugarh,/census/district/149-dibrugarh.html,Assam,1326335
+Garhwa,/census/district/98-garhwa.html,Jharkhand,1322784
+Gondiya,/census/district/345-gondiya.html,Maharashtra,1322507
+Dumka,/census/district/97-dumka.html,Jharkhand,1321442
+Godda,/census/district/100-godda.html,Jharkhand,1313551
+Sehore,/census/district/312-sehore.html,Madhya Pradesh,1311332
+East Nimar,/census/district/333-east-nimar.html,Madhya Pradesh,1310061
+Kasaragod,/census/district/271-kasaragod.html,Kerala,1307375
+Baghpat,/census/district/510-baghpat.html,Uttar Pradesh,1303048
+Wardha,/census/district/342-wardha.html,Maharashtra,1300774
+Sirsa,/census/district/218-sirsa.html,Haryana,1295189
+Katni,/census/district/317-katni.html,Madhya Pradesh,1292042
+Anugul,/census/district/408-anugul.html,Orissa,1273821
+Thiruvarur,/census/district/41-thiruvarur.html,Tamil Nadu,1264277
+Damoh,/census/district/295-damoh.html,Madhya Pradesh,1264219
+Chikkaballapura,/census/district/249-chikkaballapura.html,Karnataka,1255104
+Kamrup Metropolitan,/census/district/156-kamrup-metropolitan.html,Assam,1253938
+Theni,/census/district/46-theni.html,Tamil Nadu,1245899
+Guna,/census/district/325-guna.html,Madhya Pradesh,1241519
+Hoshangabad,/census/district/316-hoshangabad.html,Madhya Pradesh,1241350
+Srinagar,/census/district/628-srinagar.html,Jammu and Kashmir,1236829
+Karimganj,/census/district/158-karimganj.html,Assam,1228686
+Baran,/census/district/453-baran.html,Rajasthan,1222755
+Lalitpur,/census/district/538-lalitpur.html,Uttar Pradesh,1221592
+Nabarangapur,/census/district/421-nabarangapur.html,Orissa,1220946
+Yamunanagar,/census/district/210-yamunanagar.html,Haryana,1214205
+Korba,/census/district/489-korba.html,Chhattisgarh,1206640
+Dhaulpur,/census/district/431-dhaulpur.html,Rajasthan,1206516
+Panipat,/census/district/214-panipat.html,Haryana,1205437
+Bhandara,/census/district/344-bhandara.html,Maharashtra,1200334
+Pathanamthitta,/census/district/282-pathanamthitta.html,Kerala,1197412
+Washim,/census/district/340-washim.html,Maharashtra,1197160
+Dhenkanal,/census/district/407-dhenkanal.html,Orissa,1192811
+Singrauli,/census/district/330-singrauli.html,Madhya Pradesh,1178273
+Udupi,/census/district/268-udupi.html,Karnataka,1177361
+Hingoli,/census/district/350-hingoli.html,Maharashtra,1177345
+Yadgir,/census/district/270-yadgir.html,Karnataka,1174271
+Rajsamand,/census/district/448-rajsamand.html,Rajasthan,1156597
+Sivasagar,/census/district/164-sivasagar.html,Assam,1151050
+Sahibganj,/census/district/114-sahibganj.html,Jharkhand,1150567
+Chikmagalur,/census/district/250-chikmagalur.html,Karnataka,1137961
+Jagatsinghapur,/census/district/404-jagatsinghapur.html,Orissa,1136971
+Ambala,/census/district/209-ambala.html,Haryana,1128350
+Sidhi,/census/district/329-sidhi.html,Madhya Pradesh,1127033
+Jehanabad,/census/district/91-jehanabad.html,Bihar,1125313
+Tarn Taran,/census/district/603-tarn-taran.html,Punjab,1119627
+Shrawasti,/census/district/552-shrawasti.html,Uttar Pradesh,1117361
+Bundi,/census/district/446-bundi.html,Rajasthan,1110906
+Idukki,/census/district/279-idukki.html,Kerala,1108974
+Hamirpur,/census/district/539-hamirpur.html,Uttar Pradesh,1104285
+Jorhat,/census/district/154-jorhat.html,Assam,1092256
+Narsimhapur,/census/district/319-narsimhapur.html,Madhya Pradesh,1091854
+Mewat,/census/district/226-mewat.html,Haryana,1089263
+Ramanagara,/census/district/265-ramanagara.html,Karnataka,1082636
+Anantnag,/census/district/632-anantnag.html,Jammu and Kashmir,1078692
+Kaithal,/census/district/212-kaithal.html,Haryana,1074304
+Gadchiroli,/census/district/346-gadchiroli.html,Maharashtra,1072942
+Golaghat,/census/district/152-golaghat.html,Assam,1066888
+Shahdol,/census/district/327-shahdol.html,Madhya Pradesh,1066063
+Saraikela Kharsawan,/census/district/115-saraikela-kharsawan.html,Jharkhand,1065056
+Gadag,/census/district/255-gadag.html,Karnataka,1064570
+Karur,/census/district/35-karur.html,Tamil Nadu,1064493
+Rohtak,/census/district/221-rohtak.html,Haryana,1061204
+Chandigarh,/census/district/117-chandigarh.html,Chandigarh,1055450
+Mandla,/census/district/321-mandla.html,Madhya Pradesh,1054905
+Chatra,/census/district/94-chatra.html,Jharkhand,1042886
+Palwal,/census/district/228-palwal.html,Haryana,1042708
+Lakhimpur,/census/district/160-lakhimpur.html,Assam,1042137
+Sambalpur,/census/district/396-sambalpur.html,Orissa,1041099
+Sirohi,/census/district/442-sirohi.html,Rajasthan,1036346
+Mahasamund,/census/district/496-mahasamund.html,Chhattisgarh,1032754
+Gumla,/census/district/101-gumla.html,Jharkhand,1025213
+Jhabua,/census/district/331-jhabua.html,Madhya Pradesh,1025048
+Chamarajanagar,/census/district/248-chamarajanagar.html,Karnataka,1020791
+Panna,/census/district/293-panna.html,Madhya Pradesh,1016520
+Goalpara,/census/district/151-goalpara.html,Assam,1008183
+Baramula,/census/district/626-baramula.html,Jammu and Kashmir,1008039
+Lakhisarai,/census/district/79-lakhisarai.html,Bihar,1000912
+Mandi,/census/district/233-mandi.html,Himachal Pradesh,999777
+Moga,/census/district/595-moga.html,Punjab,995746
+Mohali,/census/district/605-mohali.html,Punjab,994628
+Chitrakoot,/census/district/542-chitrakoot.html,Uttar Pradesh,991730
+Bangalore Rural,/census/district/243-bangalore-rural.html,Karnataka,990923
+Rayagada,/census/district/420-rayagada.html,Orissa,967911
+Kurukshetra,/census/district/211-kurukshetra.html,Haryana,964655
+Nayagarh,/census/district/409-nayagarh.html,Orissa,962789
+Jhajjar,/census/district/222-jhajjar.html,Haryana,958405
+Morigaon,/census/district/161-morigaon.html,Assam,957423
+Karbi Anglong,/census/district/157-karbi-anglong.html,Assam,956313
+Nainital,/census/district/584-nainital.html,Uttarakhand,954605
+Puducherry,/census/district/482-puducherry.html,Puducherry,950289
+Baksa,/census/district/141-baksa.html,Assam,950075
+Ramgarh,/census/district/112-ramgarh.html,Jharkhand,949443
+Fatehabad,/census/district/217-fatehabad.html,Haryana,942011
+Darrang,/census/district/146-darrang.html,Assam,928500
+Mahendragarh,/census/district/223-mahendragarh.html,Haryana,922088
+Muktsar,/census/district/597-muktsar.html,Punjab,901896
+Pakur,/census/district/108-pakur.html,Jharkhand,900422
+Rewari,/census/district/224-rewari.html,Haryana,900332
+North Delhi,/census/district/169-north-delhi.html,Delhi,887978
+Kokrajhar,/census/district/159-kokrajhar.html,Assam,887142
+South Tripura,/census/district/458-south-tripura.html,Tripura,876001
+Mahoba,/census/district/540-mahoba.html,Uttar Pradesh,875958
+Kupwara,/census/district/619-kupwara.html,Jammu and Kashmir,870354
+Pratapgarh,/census/district/456-pratapgarh.html,Rajasthan,867848
+Jashpur,/census/district/487-jashpur.html,Chhattisgarh,851669
+Sindhudurg,/census/district/367-sindhudurg.html,Maharashtra,849651
+Ashoknagar,/census/district/326-ashoknagar.html,Madhya Pradesh,845071
+Udalguri,/census/district/167-udalguri.html,Assam,831668
+Neemuch,/census/district/299-neemuch.html,Madhya Pradesh,826067
+East Khasi Hills,/census/district/384-east-khasi-hills.html,Meghalaya,825922
+Kabirdham,/census/district/492-kabirdham.html,Chhattisgarh,822526
+North Goa,/census/district/180-north-goa.html,Goa,818008
+Wayanad,/census/district/273-wayanad.html,Kerala,817420
+Kapurthala,/census/district/589-kapurthala.html,Punjab,815168
+Shimla,/census/district/239-shimla.html,Himachal Pradesh,814010
+Tapi,/census/district/207-tapi.html,Gujarat,807022
+Dhamtari,/census/district/497-dhamtari.html,Chhattisgarh,799781
+Jamtara,/census/district/103-jamtara.html,Jharkhand,791042
+Datia,/census/district/289-datia.html,Madhya Pradesh,786754
+Nalbari,/census/district/163-nalbari.html,Assam,771639
+Mansa,/census/district/600-mansa.html,Punjab,769751
+Burhanpur,/census/district/334-burhanpur.html,Madhya Pradesh,757847
+Ariyalur,/census/district/38-ariyalur.html,Tamil Nadu,754894
+Badgam,/census/district/620-badgam.html,Jammu and Kashmir,753745
+Anuppur,/census/district/328-anuppur.html,Madhya Pradesh,749237
+Kanker,/census/district/498-kanker.html,Chhattisgarh,748941
+Bongaigaon,/census/district/143-bongaigaon.html,Assam,738804
+The Nilgiris,/census/district/31-the-nilgiris.html,Tamil Nadu,735394
+Kandhamal,/census/district/414-kandhamal.html,Orissa,733110
+Alirajpur,/census/district/332-alirajpur.html,Madhya Pradesh,728999
+Latehar,/census/district/106-latehar.html,Jharkhand,726978
+Kodarma,/census/district/105-kodarma.html,Jharkhand,716259
+Dindori,/census/district/320-dindori.html,Madhya Pradesh,704524
+Arwal,/census/district/92-arwal.html,Bihar,700843
+North Tripura,/census/district/460-north-tripura.html,Tripura,693947
+Sheopur,/census/district/285-sheopur.html,Madhya Pradesh,687861
+Pauri Garhwal,/census/district/579-pauri-garhwal.html,Uttarakhand,687271
+Dhemaji,/census/district/147-dhemaji.html,Assam,686133
+Rupnagar,/census/district/604-rupnagar.html,Punjab,684627
+Jaisalmer,/census/district/439-jaisalmer.html,Rajasthan,669919
+Hailakandi,/census/district/153-hailakandi.html,Assam,659296
+Korea,/census/district/485-korea.html,Chhattisgarh,658917
+Sheohar,/census/district/57-sheohar.html,Bihar,656246
+Umaria,/census/district/298-umaria.html,Madhya Pradesh,644758
+West Garo Hills,/census/district/379-west-garo-hills.html,Meghalaya,643291
+Rajouri,/census/district/624-rajouri.html,Jammu and Kashmir,642415
+South Goa,/census/district/181-south-goa.html,Goa,640537
+Sheikhpura,/census/district/80-sheikhpura.html,Bihar,636342
+Almora,/census/district/582-almora.html,Uttarakhand,622506
+Tehri Garhwal,/census/district/577-tehri-garhwal.html,Uttarakhand,618931
+Faridkot,/census/district/598-faridkot.html,Punjab,617508
+Kathua,/census/district/625-kathua.html,Jammu and Kashmir,616435
+Malkangiri,/census/district/423-malkangiri.html,Orissa,613192
+Shahid Bhagat Singh Nagar,/census/district/592-shahid-bhagat-singh-nagar.html,Punjab,612310
+Nuapada,/census/district/418-nuapada.html,Orissa,610382
+Subarnapur,/census/district/416-subarnapur.html,Orissa,610183
+Fatehgarh Sahib,/census/district/593-fatehgarh-sahib.html,Punjab,600163
+Simdega,/census/district/116-simdega.html,Jharkhand,599578
+Barnala,/census/district/607-barnala.html,Punjab,595527
+Narmada,/census/district/201-narmada.html,Gujarat,590297
+Porbandar,/census/district/192-porbandar.html,Gujarat,585449
+Central Delhi,/census/district/173-central-delhi.html,Delhi,582320
+Solan,/census/district/237-solan.html,Himachal Pradesh,580320
+Jharsuguda,/census/district/395-jharsuguda.html,Orissa,579505
+Gajapati,/census/district/413-gajapati.html,Orissa,577817
+Harda,/census/district/315-harda.html,Madhya Pradesh,570465
+Perambalur,/census/district/37-perambalur.html,Tamil Nadu,565223
+Panchkula,/census/district/208-panchkula.html,Haryana,561293
+Pulwama,/census/district/630-pulwama.html,Jammu and Kashmir,560440
+Udhampur,/census/district/637-udhampur.html,Jammu and Kashmir,554985
+Kodagu,/census/district/259-kodagu.html,Karnataka,554519
+Dantewada,/census/district/501-dantewada.html,Chhattisgarh,533638
+Khunti,/census/district/104-khunti.html,Jharkhand,531885
+Sirmaur,/census/district/238-sirmaur.html,Himachal Pradesh,529855
+Una,/census/district/235-una.html,Himachal Pradesh,521173
+Chamba,/census/district/229-chamba.html,Himachal Pradesh,519080
+Imphal West,/census/district/375-imphal-west.html,Manipur,517992
+Pithoragarh,/census/district/580-pithoragarh.html,Uttarakhand,483439
+Chirang,/census/district/145-chirang.html,Assam,482162
+Senapati,/census/district/370-senapati.html,Manipur,479148
+Punch,/census/district/623-punch.html,Jammu and Kashmir,476835
+Lohardaga,/census/district/107-lohardaga.html,Jharkhand,461790
+Imphal East,/census/district/376-imphal-east.html,Manipur,456113
+Hamirpur,/census/district/234-hamirpur.html,Himachal Pradesh,454768
+Baudh,/census/district/415-baudh.html,Orissa,441162
+Kullu,/census/district/232-kullu.html,Himachal Pradesh,437903
+Kulgam,/census/district/633-kulgam.html,Jammu and Kashmir,424483
+Thoubal,/census/district/374-thoubal.html,Manipur,422168
+Doda,/census/district/634-doda.html,Jammu and Kashmir,409936
+Aizawl,/census/district/388-aizawl.html,Mizoram,400309
+Jaintia Hills,/census/district/385-jaintia-hills.html,Meghalaya,395124
+Bandipora,/census/district/627-bandipora.html,Jammu and Kashmir,392232
+Chamoli,/census/district/575-chamoli.html,Uttarakhand,391605
+West Khasi Hills,/census/district/382-west-khasi-hills.html,Meghalaya,383461
+Bilaspur,/census/district/236-bilaspur.html,Himachal Pradesh,381956
+Dimapur,/census/district/612-dimapur.html,Nagaland,378811
+Dhalai,/census/district/459-dhalai.html,Tripura,378230
+Dadra and Nagar Haveli,/census/district/177-dadra-and-nagar-haveli.html,Dadra and Nagar Haveli,343709
+Uttarkashi,/census/district/574-uttarkashi.html,Uttarakhand,330086
+Samba,/census/district/640-samba.html,Jammu and Kashmir,318898
+East Garo Hills,/census/district/380-east-garo-hills.html,Meghalaya,317917
+Reasi,/census/district/638-reasi.html,Jammu and Kashmir,314667
+Debagarh,/census/district/397-debagarh.html,Orissa,312520
+Ganderbal,/census/district/629-ganderbal.html,Jammu and Kashmir,297446
+Ramban,/census/district/635-ramban.html,Jammu and Kashmir,283713
+East Sikkim,/census/district/464-east-sikkim.html,Sikkim,283583
+Churachandpur,/census/district/372-churachandpur.html,Manipur,274143
+Kohima,/census/district/617-kohima.html,Nagaland,267988
+Shupiyan,/census/district/631-shupiyan.html,Jammu and Kashmir,266215
+Bageshwar,/census/district/581-bageshwar.html,Uttarakhand,259898
+Champawat,/census/district/583-champawat.html,Uttarakhand,259648
+Ri Bhoi,/census/district/383-ri-bhoi.html,Meghalaya,258840
+Bijapur,/census/district/502-bijapur.html,Chhattisgarh,255230
+Mon,/census/district/608-mon.html,Nagaland,250260
+Rudraprayag,/census/district/576-rudraprayag.html,Uttarakhand,242285
+South Andaman,/census/district/53-south-andaman.html,Andaman and Nicobar Islands,238142
+Bishnupur,/census/district/373-bishnupur.html,Manipur,237399
+Kishtwar,/census/district/636-kishtwar.html,Jammu and Kashmir,230696
+The Dangs,/census/district/203-the-dangs.html,Gujarat,228291
+Dima Hasao,/census/district/150-dima-hasao.html,Assam,214102
+Karaikal,/census/district/484-karaikal.html,Puducherry,200222
+Tuensang,/census/district/614-tuensang.html,Nagaland,196596
+Mokokchung,/census/district/609-mokokchung.html,Nagaland,194622
+Daman,/census/district/179-daman.html,Daman and Diu,191173
+Ukhrul,/census/district/377-ukhrul.html,Manipur,183998
+Papumpare,/census/district/468-papumpare.html,Arunachal Pradesh,176573
+Wokha,/census/district/611-wokha.html,Nagaland,166343
+Phek,/census/district/613-phek.html,Nagaland,163418
+Lunglei,/census/district/391-lunglei.html,Mizoram,161428
+Changlang,/census/district/473-changlang.html,Arunachal Pradesh,148226
+South Sikkim,/census/district/463-south-sikkim.html,Sikkim,146850
+Lohit,/census/district/479-lohit.html,Arunachal Pradesh,145726
+Chandel,/census/district/378-chandel.html,Manipur,144182
+South Garo Hills,/census/district/381-south-garo-hills.html,Meghalaya,142334
+New Delhi,/census/district/172-new-delhi.html,Delhi,142004
+Kargil,/census/district/622-kargil.html,Jammu and Kashmir,140802
+Zunheboto,/census/district/610-zunheboto.html,Nagaland,140757
+Tamenglong,/census/district/371-tamenglong.html,Manipur,140651
+Narayanpur,/census/district/500-narayanpur.html,Chhattisgarh,139820
+West Sikkim,/census/district/462-west-sikkim.html,Sikkim,136435
+Leh,/census/district/621-leh.html,Jammu and Kashmir,133487
+Champhai,/census/district/389-champhai.html,Mizoram,125745
+Lawngtlai,/census/district/392-lawngtlai.html,Mizoram,117894
+West Siang,/census/district/470-west-siang.html,Arunachal Pradesh,112274
+Tirap,/census/district/474-tirap.html,Arunachal Pradesh,111975
+North and Middle Andaman,/census/district/52-north-and-middle-andaman.html,Andaman and Nicobar Islands,105597
+East Siang,/census/district/471-east-siang.html,Arunachal Pradesh,99214
+Peren,/census/district/618-peren.html,Nagaland,95219
+Kurung Kumey,/census/district/476-kurung-kumey.html,Arunachal Pradesh,92076
+Mamit,/census/district/386-mamit.html,Mizoram,86364
+Kinnaur,/census/district/240-kinnaur.html,Himachal Pradesh,84121
+Kolasib,/census/district/387-kolasib.html,Mizoram,83955
+West Kameng,/census/district/466-west-kameng.html,Arunachal Pradesh,83947
+Upper Subansiri,/census/district/469-upper-subansiri.html,Arunachal Pradesh,83448
+Lower Subansiri,/census/district/475-lower-subansiri.html,Arunachal Pradesh,83030
+East Kameng,/census/district/467-east-kameng.html,Arunachal Pradesh,78690
+Kiphire,/census/district/616-kiphire.html,Nagaland,74004
+Serchhip,/census/district/390-serchhip.html,Mizoram,64937
+Lakshadweep,/census/district/587-lakshadweep.html,Lakshadweep,64473
+Saiha,/census/district/393-saiha.html,Mizoram,56574
+Yanam,/census/district/481-yanam.html,Puducherry,55626
+Lower Dibang Valley,/census/district/478-lower-dibang-valley.html,Arunachal Pradesh,54080
+Diu,/census/district/178-diu.html,Daman and Diu,52074
+Longleng,/census/district/615-longleng.html,Nagaland,50484
+Tawang,/census/district/465-tawang.html,Arunachal Pradesh,49977
+North Sikkim,/census/district/461-north-sikkim.html,Sikkim,43709
+Mahe,/census/district/483-mahe.html,Puducherry,41816
+Nicobars,/census/district/54-nicobars.html,Andaman and Nicobar Islands,36842
+Upper Siang,/census/district/472-upper-siang.html,Arunachal Pradesh,35320
+Lahul and Spiti,/census/district/231-lahul-and-spiti.html,Himachal Pradesh,31564
+Anjaw,/census/district/480-anjaw.html,Arunachal Pradesh,21167
+Dibang Valley,/census/district/477-dibang-valley.html,Arunachal Pradesh,8004

@@ -42,6 +42,7 @@ lemmas depend only on Lean's standard `propext`, `Classical.choice`,
 | `Parisiman/Checks.lean` | Generated: scenario totals/splits/ceilings, women, SC/ST, assemblies, share deviation, integral-multiple incompatibility lists, 36 per-state record theorems |
 | `Parisiman/Counterfactual.lean` | Generated: counterfactual allocations + verification, Alabama witness |
 | `Parisiman/Constituencies.lean` | Generated: 543 per-constituency record theorems + aggregate counts |
+| `Parisiman/Districts.lean` | Generated: 640 per-district record theorems, per-state district reconciliation, 2001/growth accounting, district implied-seat milli totals per scenario, PC-derived unevenness, ESTIMATE range arithmetic |
 | `Parisiman/Audit.lean` | Generated `#print axioms` list |
 | `scripts/generate.py` | Re-runnable generator (contracts → Lean + `status.json`); embedded fallback schedule if contracts absent, flagged in `status.json` |
 | `status.json` | Machine-readable results: theorems with premises, scenarios per rule with per-state values, counterfactual, coverage, record counts, axiom audit |
@@ -101,6 +102,14 @@ lemmas depend only on Lean's standard `propext`, `Classical.choice`,
   Per-constituency verification covers reserved status and state
   norm arithmetic for all 543; PC-population-to-norm ratios only for
   the 10 FOUND.
+- **P15 (district model)** District implied seats and PC/AC derived
+  populations rest on the district–constituency allocation model
+  (EXACT/MODELLED/PARTIAL status per record) and district-sum
+  denominators (Khammam basis); MODELLED rows are not exact
+  identities. See the district section below.
+- **P16 (ESTIMATE)** 2026/2029 district ranges are mechanical
+  constant-vs-TFR-damped extrapolations; theorems verify endpoint
+  arithmetic conditional on those inputs only.
 
 ## Headline results (all kernel-checked; per-state values in `status.json`)
 
@@ -172,6 +181,49 @@ Lok Sabha +50% by rounding rule (States + UTs; ceilings 815/35/850):
   constituency records (reserved status, per-state PC/SC/ST counts
   reconciled to `states.json`), 10/543 PC populations with
   ratio-to-norm verified. Record counts in `status.json`.
+
+## District + growth layer (12 Dec 2026 extension)
+
+`Parisiman/Districts.lean` (generated from `../data/districts/*.csv`
+inside `scripts/generate.py`; district detail stays in those CSVs,
+`status.json` carries only headline theorems, counts and
+`district_coverage`):
+
+- **640 Census-2011 districts**, one record theorem each (`dist_NNN`):
+  stored record, state-index/status bounds, implied LS seats today +
+  gov816 and assembly today + ceil as **milli-floors**
+  `⌊pop·seats·1000 / district-sum state pop⌋`. Exact implied seats
+  are rationals summing to each scenario total (today 543, gov816,
+  prs824, floor805, halfeven821, ceiling850, counterfactual 816;
+  assembly 4,123 / 6,188 ceil / 6,181 floor / 6,183 half-even);
+  milli sums are proved within 640 milli-seats under the exact
+  totals. Districts do not own seats — this is population-share
+  arithmetic.
+- **Reconciliation:** per-state district counts/population sums
+  (36 units) to 1,210,854,977; 593 Census-2001 districts by
+  2001 state (35 units) to 1,028,737,436; growth units 558
+  comparable + 28 NON-COMPARABLE = 586, unit sums recovering both
+  census totals. **Khammam basis (P15):** denominators are
+  district-sum populations — AP 49,386,799 / Telangana 35,193,978,
+  ±190,304 vs the state layer, proved as `khammam_basis`.
+- **Status accounting (P15):** district mapping EXACT 335 /
+  MODELLED 283 / PARTIAL 22; PC derived populations EXACT 57 /
+  MODELLED 486 (superseding the P14 coverage limit for derived
+  populations). Unevenness (PC max 3,721,985 MODELLED / min 64,473
+  EXACT, ratio milli-floor 57,729; national norm floor 2,229,935
+  people/seat; state-norm ratio milli-floor 42,528) is conditional
+  on the MODELLED derived inputs, encoded rounded to whole persons.
+- **Projections (P16, ESTIMATE):** national range endpoints are sums
+  of district endpoints — 2026: 1,496,225,349–1,563,407,214;
+  2029: 1,562,670,782–1,647,935,530 — with growth-factor
+  milli-floors vs 2011 and a conditional low ≤ high theorem.
+  Endpoint arithmetic only; no estimate is census fact.
+- Encoding: single 640-record list of a `DistrictRecord` structure
+  (Lean core has no `DecidableEq` for 8-tuples). Chunked lists
+  (8×80) were measured and gave no build gain; the cost is
+  per-theorem `decide` elaboration, so the simple encoding stands.
+  `pop2001Unit` is the comparable unit's 2001 population, shared by
+  split children — never summed over districts.
 
 ## Limits
 

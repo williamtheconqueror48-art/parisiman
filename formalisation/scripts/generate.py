@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """PARISIMAN formalisation generator.
 
-Reads the data contracts (../data/states.json, ../data/constituencies.json)
-and the law contract (../law/law.json), and regenerates:
+Reads the data contracts (../data/states.json, ../data/constituencies.json,
+../data/districts/*.csv) and the law contract (../law/law.json), and
+regenerates:
   Parisiman/Data.lean, Parisiman/Checks.lean,
   Parisiman/Counterfactual.lean, Parisiman/Constituencies.lean,
-  Parisiman/Audit.lean, status.json
+  Parisiman/Districts.lean, Parisiman/Audit.lean, status.json
 
 If the contracts are absent it falls back to an embedded schedule
 (current Lok Sabha seats / SC / ST / assembly seats sourced from
@@ -19,11 +20,13 @@ contracts land:
 #print axioms audit in status.json, and fails if sorry/admit or
 sorryAx appears.
 """
+import csv
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 from datetime import date
 from fractions import Fraction
 from pathlib import Path
@@ -881,6 +884,611 @@ theorem constituencies_count : constituencies.length = 0 := by decide
     P.append("\nend Parisiman\n")
     (ROOT / "Parisiman" / "Constituencies.lean").write_text("".join(P))
 
+    # ---------------- Lean: Districts.lean ----------------
+    # District + growth layer (data/districts/*.csv).  Implied seats are
+    # exact rationals pop*seats/stateDistrictPop; Lean encodes the
+    # milli-floor floor(pop*seats*1000/stateDistrictPop) so every check
+    # is integer `decide`.  The generator first asserts the CSV display
+    # decimals equal those rationals to 6dp rounding, so the encoding
+    # is tied to the input files, not silently recomputed.
+    dist_dir = PARISIMAN / "data" / "districts"
+
+    def load_csv(fname):
+        with open(dist_dir / fname, newline="") as fh:
+            return list(csv.DictReader(fh))
+
+    dist_seat_rows = load_csv("district-seats.csv")
+    dist_2011_rows = load_csv("districts-2011.csv")
+    dist_2001_rows = load_csv("districts-2001.csv")
+    growth_rows = load_csv("district-growth-2001-2011.csv")
+    proj_rows = load_csv("district-projections.csv")
+    pc_derived_rows = load_csv("pc-derived-full.csv")
+    unevenness = load_json(dist_dir / "unevenness.json") or {}
+
+    dist_ls_seats = {
+        "today": [s["ls"] for s in states],
+        "gov816": gov_list,
+        "prs824": prs_list,
+        "floor805": scen_seats["floor"],
+        "halfeven821": scen_seats["nearest_half_even"],
+        "ceiling850": scen_seats["ceiling850"],
+        "counterfactual": cf_allocs[("largest_remainder_min1", 816)],
+    }
+    dist_asm_seats = {
+        "today": [s["assembly"] for s in states],
+        "ceil": [inc_ceil(s["assembly"]) for s in states],
+        "floor": [inc_floor(s["assembly"]) for s in states],
+        "halfeven": [inc_half_even(s["assembly"]) for s in states],
+    }
+    # district order = district-seats.csv order; join projections on
+    # (district, state), cross-check the 2011 district list as a set.
+    proj_by_key = {(r["district"], r["state"]): r for r in proj_rows}
+    assert len(proj_by_key) == len(proj_rows) == 640
+    assert {(r["district"], norm_name(r["current_state_ut"]),
+             int(r["persons"])) for r in dist_2011_rows} == \
+        {(r["district"], r["state"], int(r["pop2011"]))
+         for r in dist_seat_rows}
+    state_dist_pop = [0] * len(states)
+    state_dist_count = [0] * len(states)
+    for r in dist_seat_rows:
+        si = idx[norm_name(r["state"])]
+        state_dist_pop[si] += int(r["pop2011"])
+        state_dist_count[si] += 1
+    assert sum(state_dist_pop) == pop_total == 1210854977
+    assert sum(state_dist_count) == len(dist_seat_rows) == 640
+    # Khammam basis: only AP/Telangana district sums differ from states
+    khammam = {names[i]: state_dist_pop[i] - pops[i]
+               for i in range(len(states)) if state_dist_pop[i] != pops[i]}
+    assert khammam == {"Andhra Pradesh": -190304, "Telangana": 190304}, khammam
+
+    def milli(pop, seats, denom):
+        return pop * seats * 1000 // denom
+
+    status_code = {"EXACT": 0, "MODELLED": 1, "PARTIAL": 2}
+    dist_records = []
+    for r in dist_seat_rows:
+        si = idx[norm_name(r["state"])]
+        pop = int(r["pop2011"])
+        denom = state_dist_pop[si]
+        for scen, seats in dist_ls_seats.items():
+            exact = Fraction(pop * seats[si], denom)
+            assert abs(Fraction(r[f"ls_implied_{scen}"]) - exact) \
+                <= Fraction(1, 2000000), (r["district"], scen)
+        for scen, seats in dist_asm_seats.items():
+            cell = r[f"assembly_implied_{scen}"]
+            if seats[si] == 0:
+                assert cell == "" and r["assembly_status"] == "NO_ASSEMBLY_UT"
+            else:
+                exact = Fraction(pop * seats[si], denom)
+                assert abs(Fraction(cell) - exact) <= Fraction(1, 2000000), \
+                    (r["district"], scen)
+        proj = proj_by_key[(r["district"], r["state"])]
+        assert int(proj["pop2011_district"]) == pop
+        dist_records.append(dict(
+            name=r["district"], si=si, pop=pop,
+            pop2001_unit=int(proj["pop2001_comparable_unit"]),
+            status=status_code[r["mapping_status"]],
+            ls_today_milli=milli(pop, dist_ls_seats["today"][si], denom),
+            ls_gov_milli=milli(pop, dist_ls_seats["gov816"][si], denom),
+            asm_today_milli=milli(pop, dist_asm_seats["today"][si], denom),
+            asm_ceil_milli=milli(pop, dist_asm_seats["ceil"][si], denom),
+            est2026_low=int(proj["estimate_2026_low"]),
+            est2026_high=int(proj["estimate_2026_high"]),
+            est2029_low=int(proj["estimate_2029_low"]),
+            est2029_high=int(proj["estimate_2029_high"]),
+        ))
+        assert proj["estimate_status"] == "ESTIMATE"
+        assert dist_records[-1]["est2026_low"] == min(
+            int(proj["estimate_2026_constant"]),
+            int(proj["estimate_2026_damped"]))
+        assert dist_records[-1]["est2026_high"] == max(
+            int(proj["estimate_2026_constant"]),
+            int(proj["estimate_2026_damped"]))
+        assert dist_records[-1]["est2029_low"] == min(
+            int(proj["estimate_2029_constant"]),
+            int(proj["estimate_2029_damped"]))
+        assert dist_records[-1]["est2029_high"] == max(
+            int(proj["estimate_2029_constant"]),
+            int(proj["estimate_2029_damped"]))
+    dist_status_counts = {k: sum(1 for d in dist_records
+                                  if d["status"] == v)
+                          for k, v in status_code.items()}
+    assert dist_status_counts == {"EXACT": 335, "MODELLED": 283,
+                                  "PARTIAL": 22}, dist_status_counts
+    # milli sums per scenario (floor loss < 1 milli per district)
+    dist_milli_ls = {}
+    for scen, seats in dist_ls_seats.items():
+        dist_milli_ls[scen] = sum(
+            milli(d["pop"], seats[d["si"]], state_dist_pop[d["si"]])
+            for d in dist_records)
+    dist_milli_asm = {}
+    for scen, seats in dist_asm_seats.items():
+        dist_milli_asm[scen] = sum(
+            milli(d["pop"], seats[d["si"]], state_dist_pop[d["si"]])
+            for d in dist_records)
+    # 2001 districts grouped by 2001 state (35 units as enumerated)
+    groups_2001 = []
+    for r in dist_2001_rows:
+        if r["state_2011_name"] not in groups_2001:
+            groups_2001.append(r["state_2011_name"])
+    dist2001_records = [(groups_2001.index(r["state_2011_name"]),
+                         int(r["persons"])) for r in dist_2001_rows]
+    pop2001_total = sum(p for _, p in dist2001_records)
+    assert len(dist2001_records) == 593 and pop2001_total == 1028737436
+    # growth comparable units
+    growth_records = [(int(r["pop2001"]), int(r["pop2011"]),
+                       1 if r["comparability_status"] == "comparable" else 0)
+                      for r in growth_rows]
+    growth_comparable = sum(c for _, _, c in growth_records)
+    assert len(growth_records) == 586 and growth_comparable == 558
+    assert sum(a for a, _, _ in growth_records) == pop2001_total
+    assert sum(b for _, b, _ in growth_records) == pop_total
+    # PC derived populations (rounded whole persons; exact rationals in
+    # pc-derived-full.csv sum to the national total, rounded rows to +5)
+    pc_status_code = {"EXACT": 0, "MODELLED": 1}
+    pc_derived_records = [(pc_status_code[r["status"]],
+                           int(r["derived_population_2011"]))
+                          for r in pc_derived_rows]
+    pc_exact = sum(1 for c, _ in pc_derived_records if c == 0)
+    pc_modelled = sum(1 for c, _ in pc_derived_records if c == 1)
+    assert (len(pc_derived_records), pc_exact, pc_modelled) == (543, 57, 486)
+    pc_derived_sum = sum(p for _, p in pc_derived_records)
+    pc_max = max(p for _, p in pc_derived_records)
+    pc_min = min(p for _, p in pc_derived_records)
+    if unevenness:
+        assert abs(unevenness["national_people_per_seat_2011"]
+                   - pop_total / ls_total) < 0.01
+        assert abs(unevenness["pc_derived_2011"]["max"] - pc_max) < 1
+        assert unevenness["pc_derived_2011"]["min"] == pc_min
+    # state people-per-seat norms on the district-sum basis
+    norms = [(Fraction(state_dist_pop[i], states[i]["ls"]), names[i])
+             for i in range(len(states))]
+    norm_max, norm_max_state = max(norms)
+    norm_min, norm_min_state = min(norms)
+    est_totals = {k: sum(d[k] for d in dist_records) for k in
+                  ("est2026_low", "est2026_high",
+                   "est2029_low", "est2029_high")}
+
+    D = [f"""import Parisiman.Basic
+import Parisiman.Data
+
+set_option maxRecDepth 16384
+
+/-!
+# PARISIMAN — district + growth layer (generated; do not edit)
+
+640 Census-2011 districts (data/districts/district-seats.csv order;
+names there, in the same order), 593 Census-2001 districts, 586
+growth comparable units, 543 PC derived populations and 640 district
+population ESTIMATE ranges.  Implied seats are population-share
+arithmetic, not an allocation: districts do not own seats.  Exact
+implied seats are the rationals `pop * seats / stateDistrictPop`;
+what is encoded and kernel-checked is the milli-floor
+`pop * seats * 1000 / stateDistrictPop` (integer division), so a
+milli sum over all districts lies within 640 milli-seats below the
+exact scenario total (each floor loses < 1 milli-seat).
+
+Denominator basis (Khammam): `stateDistrictPop` is the district-sum
+2011 population of the current State/UT.  It equals the state-layer
+population for 34 of 36 units; Andhra Pradesh 49,386,799 vs
+49,577,103 and Telangana 35,193,978 vs 35,003,674 differ by the
+190,304-person Khammam mandal transfer, which whole 2011 districts
+cannot split.  National totals agree on both bases.
+
+Mapping status codes: 0=EXACT, 1=MODELLED, 2=PARTIAL (district
+allocation model, premise P15).  PC derived status: 0=EXACT,
+1=MODELLED.  `pop2001Unit` is the 2001 population of the district's
+growth comparable unit, shared by split children — do NOT sum it
+over districts; 2001 reconciliation uses `districts2001` /
+`growthUnits` below.  Estimate ranges are ESTIMATE (premise P16),
+never census fact.
+-/
+
+namespace Parisiman
+
+/-- District-sum 2011 population per unit, aligned with `states`. -/
+def stateDistrictPop : List Nat := {lean_list_nat(state_dist_pop)}
+
+/-- Census-2011 district count per unit, aligned with `states`. -/
+def stateDistrictCount : List Nat := {lean_list_nat(state_dist_count)}
+
+/-- One Census-2011 district.  Assembly milli is 0 for the 10
+districts in UTs without a legislature.  (A structure, not a tuple:
+Lean core has no DecidableEq for 8-tuples, so `decide` record
+theorems need the derived instance.) -/
+structure DistrictRecord where
+  stateIdx : Nat
+  pop : Nat
+  pop2001Unit : Nat
+  status : Nat
+  lsTodayMilli : Nat
+  lsGovMilli : Nat
+  asmTodayMilli : Nat
+  asmCeilMilli : Nat
+deriving DecidableEq, Repr
+
+def districts : List DistrictRecord :=
+  [
+"""]
+    # Single 640-list encoding.  Chunked lists (8x80) were measured
+    # 2026-12-13 and gave no gain (module ~83s either way; the cost is
+    # per-theorem `decide` elaboration/kernel checking, not list
+    # traversal), so the simpler encoding stands.
+    D.append(",\n".join(
+        f"    ⟨{d['si']}, {d['pop']}, {d['pop2001_unit']}, {d['status']}, "
+        f"{d['ls_today_milli']}, {d['ls_gov_milli']}, "
+        f"{d['asm_today_milli']}, {d['asm_ceil_milli']}⟩"
+        for d in dist_records))
+    D.append(f"""
+  ]
+
+/-- Scenario seat lists aligned with `states` not already in Data.lean
+(floor805, halfeven821, counterfactual LR-min1 816). -/
+def distFloorSeats : List Nat := {lean_list_nat(dist_ls_seats['floor805'])}
+def distHalfEvenSeats : List Nat := {lean_list_nat(dist_ls_seats['halfeven821'])}
+def distCounterfactualSeats : List Nat :=
+  {lean_list_nat(dist_ls_seats['counterfactual'])}
+
+/-- Milli-floor of exact implied seats `pop * seats / denom`. -/
+def impliedMilli (pop seats denom : Nat) : Nat :=
+  pop * seats * 1000 / denom
+
+/-- Milli-floor implied seats of every district under a seat list
+aligned with `states`, on the district-sum denominator basis. -/
+def distScenarioMilli (seats : List Nat) : List Nat :=
+  districts.map (fun d => impliedMilli d.pop (seats[d.stateIdx]?.getD 0)
+    (stateDistrictPop[d.stateIdx]?.getD 1))
+
+/-- The milli-floor loses less than one milli-seat, cross-multiplied
+(no rationals): `milli * denom ≤ pop*seats*1000 < (milli+1) * denom`. -/
+theorem impliedMilli_spec (pop seats denom : Nat) (h : 0 < denom) :
+    impliedMilli pop seats denom * denom ≤ pop * seats * 1000 ∧
+    pop * seats * 1000 < (impliedMilli pop seats denom + 1) * denom := by
+  unfold impliedMilli
+  have hmod := Nat.mod_lt (pop * seats * 1000) h
+  have hdiv := Nat.div_add_mod (pop * seats * 1000) denom
+  rw [Nat.mul_comm denom _] at hdiv
+  rw [Nat.add_mul, Nat.one_mul]
+  omega
+
+/-- Pointwise bounds lift to sums (used for the ESTIMATE ranges:
+conditional on the per-district estimate inputs). -/
+theorem sum_le_sum (xs ys : List Nat) (h : ∀ p ∈ xs.zip ys, p.1 ≤ p.2)
+    (hlen : xs.length = ys.length) : xs.sum ≤ ys.sum := by
+  induction xs generalizing ys with
+  | nil => simp
+  | cons x xs ih =>
+    cases ys with
+    | nil => simp at hlen
+    | cons y ys =>
+      simp only [List.length_cons, Nat.succ.injEq] at hlen
+      have hxy : x ≤ y := h (x, y) (by simp)
+      have hrest : ∀ p ∈ xs.zip ys, p.1 ≤ p.2 := by
+        intro p hp; exact h p (by simp [hp])
+      have hsum := ih ys hrest hlen
+      simp [List.sum_cons]; omega
+
+/-! ## District reconciliation 2011 -/
+
+theorem districts_count : districts.length = 640 := by decide
+
+theorem districts_pop_total :
+    (districts.map DistrictRecord.pop).sum = {pop_total} := by decide
+theorem state_district_pop_total :
+    stateDistrictPop.sum = {pop_total} := by decide
+theorem state_district_count_total :
+    stateDistrictCount.sum = 640 := by decide
+
+/-- Mapping-status accounting (P15): EXACT + MODELLED + PARTIAL. -/
+theorem district_mapping_status_counts :
+    (districts.filter (fun d => d.status == 0)).length
+      = {dist_status_counts['EXACT']} ∧
+    (districts.filter (fun d => d.status == 1)).length
+      = {dist_status_counts['MODELLED']} ∧
+    (districts.filter (fun d => d.status == 2)).length
+      = {dist_status_counts['PARTIAL']} ∧
+    {dist_status_counts['EXACT']} + {dist_status_counts['MODELLED']}
+      + {dist_status_counts['PARTIAL']} = 640 := by decide
+
+/-- Khammam basis: district sums vs state-layer populations differ
+only for Andhra Pradesh / Telangana, by exactly 190,304 each way. -/
+theorem khammam_basis :
+    stateDistrictPop[{idx['Andhra Pradesh']}]?
+      = some {state_dist_pop[idx['Andhra Pradesh']]} ∧
+    (states[{idx['Andhra Pradesh']}]?).map StateRecord.pop
+      = some {pops[idx['Andhra Pradesh']]} ∧
+    {state_dist_pop[idx['Andhra Pradesh']]} + 190304
+      = {pops[idx['Andhra Pradesh']]} ∧
+    stateDistrictPop[{idx['Telangana']}]?
+      = some {state_dist_pop[idx['Telangana']]} ∧
+    (states[{idx['Telangana']}]?).map StateRecord.pop
+      = some {pops[idx['Telangana']]} ∧
+    {pops[idx['Telangana']]} + 190304
+      = {state_dist_pop[idx['Telangana']]} := by decide
+""")
+    for i, s in enumerate(states):
+        D.append(f"""
+theorem dist_state_{slug(s['name'])} :
+    (districts.filter (fun d => d.stateIdx == {i})).length
+      = {state_dist_count[i]} ∧
+    ((districts.filter (fun d => d.stateIdx == {i})).map
+      DistrictRecord.pop).sum
+      = {state_dist_pop[i]} ∧
+    stateDistrictPop[{i}]? = some {state_dist_pop[i]} ∧
+    stateDistrictCount[{i}]? = some {state_dist_count[i]} := by decide
+""")
+    # scenario milli totals: exact totals and floor-loss bounds
+    ls_lean_seats = {
+        "today": "(states.map StateRecord.ls)", "gov816": "govSeats",
+        "prs824": "prsSeats", "floor805": "distFloorSeats",
+        "halfeven821": "distHalfEvenSeats",
+        "ceiling850": "ceiling850Seats",
+        "counterfactual": "distCounterfactualSeats",
+    }
+    D.append("""
+ /-! ## District implied-seat scenario totals
+
+Exact implied seats sum to the scenario total per State/UT (district
+populations sum to the denominator) and hence nationally; the
+milli-floor sums below are each within 640 milli-seats under the
+exact total. -/
+""".replace("\n /-!", "\n/-!"))
+    for scen, seats in dist_ls_seats.items():
+        total = sum(seats)
+        ms = dist_milli_ls[scen]
+        D.append(f"""
+theorem dist_milli_ls_{scen} :
+    {ls_lean_seats[scen]}.sum = {total} ∧
+    (distScenarioMilli {ls_lean_seats[scen]}).sum = {ms} ∧
+    {ms} ≤ {total} * 1000 ∧ {total} * 1000 < {ms} + 640 := by decide
+""")
+    asm_lean_seats = {
+        "today": "(states.map StateRecord.assembly)",
+        "ceil": "(states.map (fun s => incCeil s.assembly))",
+        "floor": "(states.map (fun s => incFloor s.assembly))",
+        "halfeven": "(states.map (fun s => incHalfEven s.assembly))",
+    }
+    for scen, seats in dist_asm_seats.items():
+        total = sum(seats)
+        ms = dist_milli_asm[scen]
+        D.append(f"""
+theorem dist_milli_assembly_{scen} :
+    {asm_lean_seats[scen]}.sum = {total} ∧
+    (distScenarioMilli {asm_lean_seats[scen]}).sum = {ms} ∧
+    {ms} ≤ {total} * 1000 ∧ {total} * 1000 < {ms} + 640 := by decide
+""")
+    # 2001 + growth
+    D.append(f"""
+/-! ## Census 2001 districts and growth comparable units -/
+
+/-- 2001 state/UT units as enumerated (35), aligned with the group
+index in `districts2001`. -/
+def districts2001States : List String := {lean_list_str(groups_2001)}
+
+/-- (2001 state index, persons) for the 593 Census-2001 districts,
+in data/districts/districts-2001.csv order. -/
+def districts2001 : List (Nat × Nat) :=
+  [
+""")
+    D.append(",\n".join(f"    ({g}, {p})" for g, p in dist2001_records))
+    D.append(f"""
+  ]
+
+theorem districts2001_count : districts2001.length = 593 := by decide
+theorem districts2001_pop_total :
+    (districts2001.map Prod.snd).sum = {pop2001_total} := by decide
+
+/-- (pop2001, pop2011, comparable code 1/0) for the 586 comparable
+units, in data/districts/district-growth-2001-2011.csv order. -/
+def growthUnits : List (Nat × Nat × Nat) :=
+  [
+""")
+    D.append(",\n".join(f"    ({a}, {b}, {c})"
+                         for a, b, c in growth_records))
+    D.append(f"""
+  ]
+
+/-- Growth comparability accounting: comparable + NON-COMPARABLE,
+and both census totals recovered from the comparable units. -/
+theorem growth_comparability_counts :
+    growthUnits.length = 586 ∧
+    (growthUnits.filter (fun u => u.2.2 == 1)).length
+      = {growth_comparable} ∧
+    (growthUnits.filter (fun u => u.2.2 == 0)).length
+      = {len(growth_records) - growth_comparable} ∧
+    {growth_comparable} + {len(growth_records) - growth_comparable}
+      = 586 ∧
+    (growthUnits.map (fun u => u.1)).sum = {pop2001_total} ∧
+    (growthUnits.map (fun u => u.2.1)).sum = {pop_total} := by decide
+""")
+    for gi, gname in enumerate(groups_2001):
+        cnt = sum(1 for g, _ in dist2001_records if g == gi)
+        tot = sum(p for g, p in dist2001_records if g == gi)
+        D.append(f"""
+theorem dist2001_{slug(gname)} :
+    districts2001States[{gi}]? = some {lean_str(gname)} ∧
+    (districts2001.filter (fun d => d.1 == {gi})).length = {cnt} ∧
+    ((districts2001.filter (fun d => d.1 == {gi})).map Prod.snd).sum
+      = {tot} := by decide
+""")
+    # PC derived + unevenness
+    D.append(f"""
+/-! ## PC derived populations and unevenness (P15: MODELLED premise)
+
+Derived populations are district shares applied to district
+populations; EXACT only where the mapping is exact.  Values encoded
+are rounded whole persons (exact rationals in pc-derived-full.csv
+sum to {pop_total}; rounded rows sum to {pc_derived_sum}).  Unevenness
+arithmetic below is conditional on those derived inputs. -/
+
+/-- (status code 0=EXACT 1=MODELLED, derived pop2011 rounded), in
+data/districts/pc-derived-full.csv order. -/
+def pcDerived : List (Nat × Nat) :=
+  [
+""")
+    D.append(",\n".join(f"    ({c}, {p})" for c, p in pc_derived_records))
+    D.append(f"""
+  ]
+
+theorem pc_derived_status_counts :
+    pcDerived.length = 543 ∧
+    (pcDerived.filter (fun p => p.1 == 0)).length = {pc_exact} ∧
+    (pcDerived.filter (fun p => p.1 == 1)).length = {pc_modelled} ∧
+    {pc_exact} + {pc_modelled} = 543 ∧
+    (pcDerived.map Prod.snd).sum = {pc_derived_sum} := by decide
+
+/-- Unevenness headline on the derived inputs: most/least populous
+PC (MODELLED max, EXACT min), max/min ratio milli-floor and bounds,
+and the national people-per-seat norm floor with bounds. -/
+theorem pc_derived_unevenness :
+    (pcDerived.map Prod.snd).foldl (fun a b => max a b) 0 = {pc_max} ∧
+    (pcDerived.filter (fun p => p.2 == {pc_max})).map Prod.fst = [1] ∧
+    (pcDerived.map Prod.snd).foldl (fun a b => min a b) {pc_max + 1}
+      = {pc_min} ∧
+    (pcDerived.filter (fun p => p.2 == {pc_min})).map Prod.fst = [0] ∧
+    {pc_max} * 1000 / {pc_min} = {pc_max * 1000 // pc_min} ∧
+    {pc_max * 1000 // pc_min} * {pc_min} ≤ {pc_max} * 1000 ∧
+    {pc_max} * 1000 < ({pc_max * 1000 // pc_min} + 1) * {pc_min} ∧
+    {pop_total} / {ls_total} = {pop_total // ls_total} ∧
+    {pop_total // ls_total} * {ls_total} ≤ {pop_total} ∧
+    {pop_total} < ({pop_total // ls_total} + 1) * {ls_total} := by decide
+
+/-- State-norm unevenness on the district-sum basis: highest norm
+{norm_max_state} ({state_dist_pop[names.index(norm_max_state)]} /
+{states[names.index(norm_max_state)]['ls']}), lowest {norm_min_state}
+({state_dist_pop[names.index(norm_min_state)]} /
+{states[names.index(norm_min_state)]['ls']}), ratio milli-floor
+cross-multiplied. -/
+theorem state_norm_unevenness :
+    {state_dist_pop[names.index(norm_max_state)]} * 1000
+        / ({states[names.index(norm_max_state)]['ls']}
+          * {state_dist_pop[names.index(norm_min_state)]})
+      = {int(norm_max * 1000 / norm_min)} ∧
+    {int(norm_max * 1000 / norm_min)}
+        * ({states[names.index(norm_max_state)]['ls']}
+          * {state_dist_pop[names.index(norm_min_state)]})
+      ≤ {state_dist_pop[names.index(norm_max_state)]} * 1000 ∧
+    {state_dist_pop[names.index(norm_max_state)]} * 1000
+      < ({int(norm_max * 1000 / norm_min)} + 1)
+        * ({states[names.index(norm_max_state)]['ls']}
+          * {state_dist_pop[names.index(norm_min_state)]}) := by decide
+""")
+    # projections (ESTIMATE, conditional)
+    D.append(f"""
+/-! ## District population projections 2026/2029 — ESTIMATE (P16)
+
+Per-district estimate range endpoints (low/high = min/max of the
+constant-growth and TFR-damped paths in district-projections.csv),
+in `districts` order.  Theorems here verify endpoint arithmetic
+conditional on those ESTIMATE inputs; no estimate is census fact. -/
+
+/-- (estimate 2026 low, 2026 high, 2029 low, 2029 high), ESTIMATE. -/
+def districtEstimates : List (Nat × Nat × Nat × Nat) :=
+  [
+""")
+    D.append(",\n".join(
+        f"    ({d['est2026_low']}, {d['est2026_high']}, "
+        f"{d['est2029_low']}, {d['est2029_high']})" for d in dist_records))
+    D.append(f"""
+  ]
+
+theorem district_estimates_count :
+    districtEstimates.length = 640 ∧
+    (districtEstimates.all (fun e => e.1 ≤ e.2.1 && e.2.2.1 ≤ e.2.2.2))
+      = true := by decide
+
+/-- ESTIMATE national range endpoints are the sums of the district
+endpoints; implied national growth factors vs Census 2011 as
+milli-floors.  Conditional on the P16 estimate inputs. -/
+theorem estimate_2026_range_ESTIMATE :
+    (districtEstimates.map (fun e => e.1)).sum
+      = {est_totals['est2026_low']} ∧
+    (districtEstimates.map (fun e => e.2.1)).sum
+      = {est_totals['est2026_high']} ∧
+    {est_totals['est2026_low']} ≤ {est_totals['est2026_high']} ∧
+    {est_totals['est2026_low']} * 1000 / {pop_total}
+      = {est_totals['est2026_low'] * 1000 // pop_total} ∧
+    {est_totals['est2026_high']} * 1000 / {pop_total}
+      = {est_totals['est2026_high'] * 1000 // pop_total} := by decide
+
+theorem estimate_2029_range_ESTIMATE :
+    (districtEstimates.map (fun e => e.2.2.1)).sum
+      = {est_totals['est2029_low']} ∧
+    (districtEstimates.map (fun e => e.2.2.2)).sum
+      = {est_totals['est2029_high']} ∧
+    {est_totals['est2029_low']} ≤ {est_totals['est2029_high']} ∧
+    {est_totals['est2029_low']} * 1000 / {pop_total}
+      = {est_totals['est2029_low'] * 1000 // pop_total} ∧
+    {est_totals['est2029_high']} * 1000 / {pop_total}
+      = {est_totals['est2029_high'] * 1000 // pop_total} := by decide
+
+/-- Conditional form: given per-district ESTIMATE endpoints with
+low ≤ high pointwise, the national low sum does not exceed the
+national high sum (2026 and 2029).  The hypothesis is the P16
+estimate input; the conclusion is arithmetic only. -/
+theorem estimate_range_conditional_ESTIMATE :
+    (districtEstimates.map (fun e => e.1)).sum
+      ≤ (districtEstimates.map (fun e => e.2.1)).sum ∧
+    (districtEstimates.map (fun e => e.2.2.1)).sum
+      ≤ (districtEstimates.map (fun e => e.2.2.2)).sum := by
+  constructor
+  · exact sum_le_sum _ _ (by decide) (by decide)
+  · exact sum_le_sum _ _ (by decide) (by decide)
+""")
+    # per-district record theorems
+    D.append("""
+ /-! ## Per-district record verification
+
+One theorem per district: the stored tuple, state-index and status
+bounds, and milli-floor implied seats recomputed from population,
+scenario seats and the district-sum denominator (LS today + gov816;
+assembly today + ceil, or 0 where the UT has no legislature). -/
+""".replace("\n /-!", "\n/-!"))
+    for j, d in enumerate(dist_records):
+        si = d["si"]
+        denom = state_dist_pop[si]
+        D.append(f"""
+theorem dist_{j:03d} :
+    districts[{j}]? = some ⟨{si}, {d['pop']}, {d['pop2001_unit']}, {d['status']}, {d['ls_today_milli']}, {d['ls_gov_milli']}, {d['asm_today_milli']}, {d['asm_ceil_milli']}⟩ ∧
+    {si} < {len(states)} ∧ {d['status']} ≤ 2 ∧
+    {d['pop']} * {dist_ls_seats['today'][si]} * 1000 / {denom}
+      = {d['ls_today_milli']} ∧
+    {d['pop']} * {dist_ls_seats['gov816'][si]} * 1000 / {denom}
+      = {d['ls_gov_milli']} ∧
+    {d['pop']} * {dist_asm_seats['today'][si]} * 1000 / {denom}
+      = {d['asm_today_milli']} ∧
+    {d['pop']} * {dist_asm_seats['ceil'][si]} * 1000 / {denom}
+      = {d['asm_ceil_milli']} := by decide
+""")
+    D.append("\nend Parisiman\n")
+    (ROOT / "Parisiman" / "Districts.lean").write_text("".join(D))
+    district_coverage = {
+        "districts": 640,
+        "exact": dist_status_counts["EXACT"],
+        "modelled": dist_status_counts["MODELLED"],
+        "partial": dist_status_counts["PARTIAL"],
+        "pc_exact": pc_exact,
+        "pc_modelled": pc_modelled,
+        "growth_units": len(growth_records),
+        "growth_comparable": growth_comparable,
+        "growth_noncomparable": len(growth_records) - growth_comparable,
+        "districts_2001": len(dist2001_records),
+        "pop2011_total": pop_total,
+        "pop2001_total": pop2001_total,
+        "khammam_delta": 190304,
+        "estimate_national_ESTIMATE": {
+            "2026_low": est_totals["est2026_low"],
+            "2026_high": est_totals["est2026_high"],
+            "2029_low": est_totals["est2029_low"],
+            "2029_high": est_totals["est2029_high"],
+            "note": "sums of rounded district ESTIMATE endpoints; "
+                    "conditional on P16, not census fact",
+        },
+        "note": "district detail in data/districts/*.csv; implied seats "
+                "are population-share arithmetic (milli-floors verified), "
+                "districts do not own seats",
+    }
+
     # ---------------- Lean: Audit.lean + root ----------------
     audit_names = [
         "inc_bound", "inc_even", "thirdNearest_bound",
@@ -895,12 +1503,23 @@ theorem constituencies_count : constituencies.length = 0 := by decide
         "cf_largest_remainder_816_verified",
         "cf_dhondt_jefferson_816_verified",
         "constituencies_count",
+        "impliedMilli_spec", "sum_le_sum",
+        "districts_count", "districts_pop_total",
+        "district_mapping_status_counts", "khammam_basis",
+        "dist_milli_ls_today", "dist_milli_ls_gov816",
+        "dist_milli_ls_ceiling850", "dist_milli_assembly_ceil",
+        "districts2001_pop_total", "growth_comparability_counts",
+        "pc_derived_status_counts", "pc_derived_unevenness",
+        "state_norm_unevenness",
+        "estimate_2026_range_ESTIMATE", "estimate_2029_range_ESTIMATE",
+        "estimate_range_conditional_ESTIMATE",
     ]
     if alabama:
         audit_names.append("alabama_paradox_witness")
     audit = ("import Parisiman.Basic\nimport Parisiman.Checks\n"
              "import Parisiman.Counterfactual\n"
-             "import Parisiman.Constituencies\n\n"
+             "import Parisiman.Constituencies\n"
+             "import Parisiman.Districts\n\n"
              "/-! Axiom audit: printed at build time.  Expected: only\n"
              "Lean's standard axioms (propext, Classical.choice,\n"
              "Quot.sound) or none; never sorryAx. -/\n\n"
@@ -912,7 +1531,7 @@ theorem constituencies_count : constituencies.length = 0 := by decide
         "import Parisiman.Basic\nimport Parisiman.Apportionment\n"
         "import Parisiman.Data\nimport Parisiman.Checks\n"
         "import Parisiman.Counterfactual\nimport Parisiman.Constituencies\n"
-        "import Parisiman.Audit\n")
+        "import Parisiman.Districts\nimport Parisiman.Audit\n")
 
     # ---------------- status.json ----------------
     def thm(name, statement, premises):
@@ -1034,6 +1653,89 @@ theorem constituencies_count : constituencies.length = 0 := by decide
                         for l in alabama["losers"]),
             ["COUNTERFACTUAL", "P13"] + P_DATA))
 
+    P_DIST = ["P15 district allocation model (mapping status; "
+              "district-sum denominator, Khammam basis)"]
+    theorems += [
+        thm("districts_pop_total",
+            f"640 Census-2011 districts sum to {pop_total}; per-state "
+            f"district counts and population sums reconciled (36 units)",
+            P_DIST + P_DATA),
+        thm("district_mapping_status_counts",
+            f"district mapping status EXACT {dist_status_counts['EXACT']} "
+            f"+ MODELLED {dist_status_counts['MODELLED']} + PARTIAL "
+            f"{dist_status_counts['PARTIAL']} = 640",
+            P_DIST),
+        thm("khammam_basis",
+            "district-sum vs state-layer pop2011 differ only AP/Telangana, "
+            "by exactly 190304 each way (Khammam mandal transfer)",
+            P_DIST + P_DATA),
+        thm("dist_milli_ls_today",
+            f"district implied LS milli-floors today sum "
+            f"{dist_milli_ls['today']} (exact total 543; floor loss <640 "
+            f"milli-seats)",
+            P_DIST),
+        thm("dist_milli_ls_gov816",
+            f"district implied LS milli-floors gov816 sum "
+            f"{dist_milli_ls['gov816']} (exact total 816)",
+            P_DIST + ["P10 government list REPORTED"]),
+        thm("dist_milli_ls_ceiling850",
+            f"district implied LS milli-floors ceiling850 sum "
+            f"{dist_milli_ls['ceiling850']} (exact total 850; prs824/"
+            f"floor805/halfeven821/counterfactual likewise in "
+            f"Districts.lean)",
+            P_DIST + ["P7 Art.81(1) ceiling"]),
+        thm("dist_milli_assembly_ceil",
+            f"district implied assembly milli-floors ceil sum "
+            f"{dist_milli_asm['ceil']} (exact total 6188; today 4123/"
+            f"floor 6181/half-even 6183 likewise)",
+            P_DIST + ["P1"]),
+        thm("districts2001_pop_total",
+            f"593 Census-2001 districts sum to {pop2001_total}; "
+            f"per-2001-state counts and sums reconciled (35 units)",
+            P_DIST),
+        thm("growth_comparability_counts",
+            f"growth units {growth_comparable} comparable + "
+            f"{len(growth_records) - growth_comparable} NON-COMPARABLE "
+            f"= 586; unit sums recover both census totals",
+            P_DIST),
+        thm("pc_derived_status_counts",
+            f"PC derived pop status EXACT {pc_exact} + MODELLED "
+            f"{pc_modelled} = 543 (supersedes P14 coverage for derived "
+            f"populations; exact rationals sum to {pop_total}, rounded "
+            f"rows to {pc_derived_sum})",
+            P_DIST),
+        thm("pc_derived_unevenness",
+            f"PC derived pop max {pc_max} (MODELLED) / min {pc_min} "
+            f"(EXACT), ratio milli-floor {pc_max * 1000 // pc_min}; "
+            f"national norm floor {pop_total // ls_total} people/seat — "
+            f"conditional on derived inputs",
+            P_DIST),
+        thm("state_norm_unevenness",
+            f"state people-per-seat norm max {norm_max_state} / min "
+            f"{norm_min_state}, ratio milli-floor "
+            f"{int(norm_max * 1000 / norm_min)} (district-sum basis)",
+            P_DIST + P_DATA),
+        thm("estimate_2026_range_ESTIMATE",
+            f"ESTIMATE 2026 national range {est_totals['est2026_low']}–"
+            f"{est_totals['est2026_high']} = sums of district endpoints; "
+            f"growth-factor milli-floors "
+            f"{est_totals['est2026_low'] * 1000 // pop_total}/"
+            f"{est_totals['est2026_high'] * 1000 // pop_total} vs 2011",
+            ["P16 projection ESTIMATE (constant vs TFR-damped paths); "
+             "not census fact"]),
+        thm("estimate_2029_range_ESTIMATE",
+            f"ESTIMATE 2029 national range {est_totals['est2029_low']}–"
+            f"{est_totals['est2029_high']} = sums of district endpoints; "
+            f"growth-factor milli-floors "
+            f"{est_totals['est2029_low'] * 1000 // pop_total}/"
+            f"{est_totals['est2029_high'] * 1000 // pop_total} vs 2011",
+            ["P16 projection ESTIMATE; not census fact"]),
+        thm("estimate_range_conditional_ESTIMATE",
+            "conditional: pointwise low ≤ high ESTIMATE endpoints imply "
+            "national low sum ≤ high sum (2026 and 2029)",
+            ["P16 projection ESTIMATE; hypothesis is the estimate input"]),
+    ]
+
     status = {
         "snapshot_date": snapshot,
         "toolchain": "leanprover/lean4:v4.36.0",
@@ -1043,7 +1745,11 @@ theorem constituencies_count : constituencies.length = 0 := by decide
         "data_sources": {"states": states_source,
                          "government_list": gov_source,
                          "constituencies": "data/constituencies.json"
-                         if pcs else "absent"},
+                         if pcs else "absent",
+                         "districts": "data/districts/district-seats.csv "
+                         "+ districts-2011/2001.csv + "
+                         "district-growth-2001-2011.csv + "
+                         "district-projections.csv + pc-derived-full.csv"},
         "premises": {
             "P1": "Uniform +50% each State/UT, LS and assemblies "
                   "(Art.334A(1) proviso; Delimitation Act s.10) — CONFIRMED primary",
@@ -1075,6 +1781,21 @@ theorem constituencies_count : constituencies.length = 0 := by decide
                    "(never named in text); freeze 'until the year 2051'",
             "P14": f"PC-level pop2011 FOUND {len(found)}/{len(pcs)} "
                    "(single-PC territories); rest NOT_FOUND, nothing modelled",
+            "P15": "District allocation model: implied seats = district "
+                   "pop2011 x state seats / district-sum state pop2011 "
+                   "(Khammam basis: AP 49386799 / Telangana 35193978, "
+                   "+/-190304 vs state layer); mapping status EXACT "
+                   f"{dist_status_counts['EXACT']} / MODELLED "
+                   f"{dist_status_counts['MODELLED']} / PARTIAL "
+                   f"{dist_status_counts['PARTIAL']}, PC derived EXACT "
+                   f"{pc_exact} / MODELLED {pc_modelled} — MODELLED/PARTIAL "
+                   "rows are modelled allocations, not exact identities; "
+                   "districts do not own seats",
+            "P16": "Projection ESTIMATE: district 2026/2029 ranges are "
+                   "min/max of constant 2001-2011 growth vs TFR-damped "
+                   "growth paths (district-projections.csv); theorems "
+                   "verify endpoint arithmetic conditional on those "
+                   "inputs, never census fact",
         },
         "interpretation_flags": [
             "women = nearest integer ('as nearly as may be'); women_ceil / "
@@ -1090,6 +1811,13 @@ theorem constituencies_count : constituencies.length = 0 := by decide
             "pure population apportionment is not the Acts' scheme",
             "assembly seats are elected seats; nominated members excluded "
             "(denominator unspecified, P12)",
+            "district implied seats verified as milli-floors "
+            "floor(pop*seats*1000/district-sum pop); exact rationals sum "
+            "to scenario totals, milli sums lose <640 milli-seats (P15)",
+            "PC derived populations encoded rounded to whole persons; "
+            "unevenness conditional on MODELLED derived inputs (P15)",
+            "2026/2029 figures are ESTIMATE range endpoints conditional "
+            "on P16 inputs, not forecasts or census fact",
         ],
         "theorems": theorems,
         "scenarios": scenarios,
@@ -1112,11 +1840,13 @@ theorem constituencies_count : constituencies.length = 0 := by decide
                     "reserved status + state norm arithmetic for all",
             "found_records": found,
         },
+        "district_coverage": district_coverage,
         "record_counts": {
             "states_verified": len(states),
             "constituencies_verified": len(pcs),
             "constituencies_pop_verified": len(found),
-            "total": len(states) + len(pcs),
+            "districts_verified": len(dist_records),
+            "total": len(states) + len(pcs) + len(dist_records),
         },
         "odd_ls_units": odd_names,
         "odd_assembly_units": odd_asm,
@@ -1126,8 +1856,10 @@ theorem constituencies_count : constituencies.length = 0 := by decide
     if check:
         env = dict(os.environ)
         env["PATH"] = str(Path.home() / ".elan" / "bin") + ":" + env["PATH"]
+        build_start = time.time()
         proc = subprocess.run(["lake", "build"], cwd=ROOT, env=env,
                               capture_output=True, text=True)
+        build_seconds = round(time.time() - build_start, 1)
         # lake is incremental and will not re-print #print axioms;
         # run the audit module directly against the built oleans.
         audit_proc = subprocess.run(
@@ -1148,6 +1880,7 @@ theorem constituencies_count : constituencies.length = 0 := by decide
         status["checked"] = proc.returncode == 0 and sorry_free
         status["axiom_audit"] = {
             "build_exit_code": proc.returncode,
+            "build_seconds": build_seconds,
             "sorry_admit_free": sorry_free,
             "sorryAx_present": "sorryAx" in out,
             "theorems": axioms,
@@ -1160,7 +1893,8 @@ theorem constituencies_count : constituencies.length = 0 := by decide
 
     (ROOT / "status.json").write_text(json.dumps(status, indent=1))
     print(f"generated: {len(states)} states, {len(pcs)} PCs "
-          f"({len(found)} pop FOUND), scenarios "
+          f"({len(found)} pop FOUND), {len(dist_records)} districts, "
+          f"scenarios "
           + ", ".join(f"{k}={v['total']}" for k, v in scenarios.items())
           + f"; checked={status['checked']}")
 

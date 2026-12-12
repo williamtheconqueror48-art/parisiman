@@ -38,10 +38,10 @@ export default function Explorer() {
   const drag = useRef(null);
 
   useEffect(() => {
-    Promise.all(['states', 'constituencies', 'map', 'status', 'law'].map((n) =>
+    Promise.all(['states', 'constituencies', 'map', 'status', 'law', 'pc-derived'].map((n) =>
       fetch(`/data/${n}.json`).then((r) => r.json()).catch(() => null)
-    )).then(([states, constituencies, map, status, law]) => {
-      setData({ states: states || [], constituencies: constituencies || [], map, status, law });
+    )).then(([states, constituencies, map, status, law, pcDerived]) => {
+      setData({ states: states || [], constituencies: constituencies || [], map, status, law, pcDerived });
       if (map?.width) setView({ x: 0, y: 0, w: map.width, h: map.height });
     });
   }, []);
@@ -75,6 +75,11 @@ export default function Explorer() {
   );
   const pcById = useMemo(
     () => Object.fromEntries((data?.constituencies || []).map((c) => [String(c.id), c])), [data]
+  );
+  // Derived constituency populations (district layer): 57 EXACT, 486
+  // MODELLED; 2026/2029 ranges are ESTIMATE, labelled as such in the panel.
+  const derivedById = useMemo(
+    () => Object.fromEntries((data?.pcDerived?.pcs || []).map((c) => [String(c.id), c])), [data]
   );
 
   // Per-state metric values + colour domain.
@@ -260,13 +265,34 @@ export default function Explorer() {
             const now = selState.ls_seats_now, nw = seats[selState.name] ?? now;
             const ppsNow = selState.pop2011 / now, ppsNew = selState.pop2011 / nw;
             const club = nw / now;
+            const der = derivedById[String(selected.id)];
+            const scenIdx = data.pcDerived?.scenarios?.indexOf(scenario) ?? -1;
+            const ppsEst = der && scenIdx >= 0 ? der.ppsEst26?.[scenIdx] : null;
             return (<>
               <span className="label">Constituency</span>
               <h3>{selected.name}</h3>
               <p className="meta">{selected.state} · {selected.reserved === 'GEN' ? 'General (unreserved)' : `${selected.reserved} reserved`}</p>
               <dl className="facts">
                 <dt>Population 2011</dt>
-                <dd>{selected.pop2011 != null ? fmtPop(selected.pop2011) : <>NOT ESTABLISHED — constituency population is established for only 10 of 543 seats; the state norm below is exact</>}</dd>
+                <dd>{selected.pop2011 != null
+                  ? <>{fmtPop(selected.pop2011)} (published; single-constituency territory)</>
+                  : der
+                    ? <>{fmt(der.pop2011)} derived — <span className={`badge ${der.status === 'EXACT' ? 'exact' : ''}`}>{der.status}</span>
+                        {' '}from {der.districts} contributing district{der.districts === 1 ? '' : 's'} by
+                        assembly-constituency share; published PC-level Census population exists for
+                        only 10 of 543 seats, so this is allocation arithmetic, labelled, not a count</>
+                    : <>NOT ESTABLISHED — constituency population is established for only 10 of 543 seats; the state norm below is exact</>}</dd>
+                {der && <>
+                  <dt>ESTIMATE 2026</dt>
+                  <dd><span className="est">{fmt(der.est26[0])}–{fmt(der.est26[1])}</span>{' '}
+                    <span className="badge estimate">ESTIMATE</span> population of today's
+                    constituency area; 2029 <span className="est">{fmt(der.est29[0])}–{fmt(der.est29[1])}</span></dd>
+                  <dt>People / seat (derived)</dt>
+                  <dd>{fmt(der.pop2011)} today (2011 derived) → {fmt(der.pop2011 / club)} under {scen.short}
+                    {ppsEst && <>; ESTIMATE 2026 under {scen.short}:{' '}
+                      <span className="est">{fmt(ppsEst[0])}–{fmt(ppsEst[1])}</span>{' '}
+                      <span className="badge estimate">ESTIMATE</span></>}</dd>
+                </>}
                 <dt>State seats</dt><dd>{now} today → <strong>{nw}</strong> under {scen.short}</dd>
                 <dt>People / seat</dt><dd>{fmt(ppsNow)} today → {fmt(ppsNew)} ({scen.short}, state average)</dd>
                 <dt>Clubbing factor</dt><dd>{club.toFixed(3)}× — each present constituency's territory carries {club.toFixed(2)} seats' worth of representation</dd>
@@ -356,19 +382,19 @@ function Formulas({ fs, seats, theoremFor }) {
       body: <>Half of India's states have an odd seat count, so 50% more is a half-seat.
         Halves up gives 824 nationally (the PRS reading); halves down, 805. The
         government's reported list totals 816 but rounds some halves down, holds
-        DNHDD at 2 and three single-seat UTs at 1 \u2014 no stated principle
-        reconciles it with \u201c+50% in each State and Union territory\u201d. {fs.name}: {s} × 1.5 = {(s * 1.5).toFixed(1)}
+        DNHDD at 2 and three single-seat UTs at 1 — no stated principle
+        reconciles it with “+50% in each State and Union territory”. {fs.name}: {s} × 1.5 = {(s * 1.5).toFixed(1)}
         {' '}→ {halvesUp(s)} up, {halvesDown(s)} down, {gov816(s)} on the 816 reading.</> },
     { title: "Women's one-third", kw: 'thirdnearest',
-      stmt: `women = round(seats' / 3) — \u201cas nearly as may be, one-third\u201d (Arts.330A/332A)`,
+      stmt: `women = round(seats' / 3) — “as nearly as may be, one-third” (Arts.330A/332A)`,
       flag: 'Tie-breaking unspecified — Commission decides',
       body: <>One-third of seats reserved for women, including SC/ST women inside the SC/ST
-        quota. {fs.name} at {nw} seats: {nw}/3 = {(nw/3).toFixed(2)} \u2192 {womenSeats(nw)} women's seats;
+        quota. {fs.name} at {nw} seats: {nw}/3 = {(nw/3).toFixed(2)} → {womenSeats(nw)} women's seats;
         of its {scaleReserved(fs.sc_reserved, s, nw)} SC seats, {womenInReserved(scaleReserved(fs.sc_reserved, s, nw))} for SC women;
         of {scaleReserved(fs.st_reserved, s, nw)} ST seats, {womenInReserved(scaleReserved(fs.st_reserved, s, nw))} for ST women.
-        \u201cAs nearly as may be\u201d means nearest whole seat; at exactly .5 the Acts are silent.</> },
+        “As nearly as may be” means nearest whole seat; at exactly .5 the Acts are silent.</> },
     { title: 'SC/ST proportion', kw: 'proportionnearest',
-      stmt: `reserved' / seats' ≈ SC (or ST) population / total population — 2011, \u201cas nearly as may be\u201d (Arts.330(2)/332(3))`,
+      stmt: `reserved' / seats' ≈ SC (or ST) population / total population — 2011, “as nearly as may be” (Arts.330(2)/332(3))`,
       flag: 'Refixed by proportion, not literal +50%',
       body: <>There is no literal +50% mandate for reserved counts: they are refixed by
         2011 population proportion applied to the enlarged totals, rising roughly 50%.
@@ -386,7 +412,7 @@ function Formulas({ fs, seats, theoremFor }) {
           ({asm} × 1.5 = {(asm * 1.5).toFixed(1)}), capped at the 650 ceiling.
           No present assembly reaches the cap; it binds only as a bound. UT assembly
           floors are statutory: Puducherry not less than 30, Delhi 70, J&amp;K 114
-          (24 PoK seats vacant and uncounted) \u2014 the +50% applies above the floors.</>
+          (24 PoK seats vacant and uncounted) — the +50% applies above the floors.</>
         : <>Assembly seat count for {fs.name} is NOT ESTABLISHED in the ingested data.</> },
     { title: 'People-per-seat norm', kw: 'share_deviation',
       stmt: `people per seat = pop2011 / seats'`,
@@ -410,20 +436,20 @@ function Formulas({ fs, seats, theoremFor }) {
         Population-formula scenario in the table above. The gap between that column
         and the 816 column is the size of the freeze, in seats. Largest-remainder
         apportionment carries its own pathology, proved here: the Alabama paradox
-        \u2014 growing the house from 544 to 545 costs Mizoram its seat
+        — growing the house from 544 to 545 costs Mizoram its seat
         (Parisiman.alabama_paradox_witness).</> },
     { title: 'The integral-multiple conflict', kw: 'rajasthan_integral_multiple',
       stmt: `assembly' must be an integral multiple of Lok Sabha seats' (Delimitation Act s.8 proviso)`,
       flag: 'CONFLICT — no priority rule in the Acts',
       body: <>Section 8 requires each State Assembly's total to be an integral multiple of
         its Lok Sabha allocation. Uniform +50% in both Houses breaks that for many
-        States: Rajasthan's Assembly 200 \u2192 300, its Lok Sabha 25 \u2192 37.5 \u2192 38,
+        States: Rajasthan's Assembly 200 → 300, its Lok Sabha 25 → 37.5 → 38,
         and 300 is not a multiple of 38 (PRS example). For {fs.name}: Assembly
-        {' '}{asm ?? '—'} \u2192 {asm ? Math.min(650, halvesUp(asm)) : '—'} against {nw} Lok Sabha seats
+        {' '}{asm ?? '—'} → {asm ? Math.min(650, halvesUp(asm)) : '—'} against {nw} Lok Sabha seats
         under the selected scenario{asm && nw && Math.min(650, halvesUp(asm)) % nw !== 0
-          ? <> \u2014 {Math.min(650, halvesUp(asm))} is <strong>not</strong> a multiple of {nw}: the conflict bites here</>
-          : <> \u2014 no conflict on these numbers</>}.
-        Section 10's \u201cNotwithstanding anything contained in this Act\u201d may subordinate
+          ? <> — {Math.min(650, halvesUp(asm))} is <strong>not</strong> a multiple of {nw}: the conflict bites here</>
+          : <> — no conflict on these numbers</>}.
+        Section 10's “Notwithstanding anything contained in this Act” may subordinate
         the proviso, but that is inference, not stated law.</> },
     { title: 'The freeze to 2051', kw: 'exact_fifty_percent',
       stmt: `state shares fixed until 2051; within-state boundaries redrawn`,

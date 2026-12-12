@@ -1,0 +1,1020 @@
+{
+ "basis_note": "People-per-seat under the frozen 543. (i) state-norm: state district-sum pop2011 / today's LS seats. (ii) PC-derived: shares x district pop2011 (EXACT 57 / MODELLED 486). (iii) ESTIMATE 2026 range basis.",
+ "national_people_per_seat_2011": 2229935.5009208103,
+ "state_norm_2011": {
+  "unweighted_36_units": {
+   "n": 36,
+   "min": 64473.0,
+   "max": 2741937.48,
+   "max_min_ratio": 42.52846121632311,
+   "mean": 1729609.6040756116,
+   "median": 1988637.1428571427,
+   "deciles": {
+    "p10": 495579.0,
+    "p20": 1055450.0,
+    "p30": 1455670.75,
+    "p40": 1836958.5,
+    "p50": 1988637.1428571427,
+    "p60": 2134102.923076923,
+    "p70": 2275630.2207792206,
+    "p80": 2356295.285714286,
+    "p90": 2501013.4933189657
+   },
+   "p25": 1210266.25,
+   "p75": 2328735.638221154
+  },
+  "seat_weighted_543": {
+   "n": 543,
+   "min": 64473.0,
+   "max": 2741937.48,
+   "max_min_ratio": 42.52846121632311,
+   "mean": 2229935.5009208103,
+   "median": 2324603.5384615385,
+   "deciles": {
+    "p10": 1849923.8461538462,
+    "p20": 1998772.2857142857,
+    "p30": 2134102.923076923,
+    "p40": 2181974.8928571427,
+    "p50": 2324603.5384615385,
+    "p60": 2341131.9375,
+    "p70": 2497654.2625,
+    "p80": 2497654.2625,
+    "p90": 2602486.3
+   },
+   "p25": 2070234.0,
+   "p75": 2497654.2625
+  },
+  "max_state": "Rajasthan",
+  "min_state": "Lakshadweep",
+  "max_value": 2741937.48,
+  "min_value": 64473.0
+ },
+ "pc_derived_2011": {
+  "n": 543,
+  "min": 64473.0,
+  "max": 3721985.4166666665,
+  "max_min_ratio": 57.72936603953076,
+  "mean": 2229935.5009208103,
+  "median": 2261637.4285714286,
+  "deciles": {
+   "p10": 1746379.0,
+   "p20": 1899680.9482517482,
+   "p30": 2065714.8810355947,
+   "p40": 2160917.64,
+   "p50": 2261637.4285714286,
+   "p60": 2361975.2,
+   "p70": 2471502.9128571427,
+   "p80": 2569650.04,
+   "p90": 2722356.4
+  },
+  "p25": 1983363.6,
+  "p75": 2506156.395833333,
+  "most_populous": [
+   {
+    "pc": "Rae Bareli",
+    "pc_id": "uttar-pradesh--rae-bareli",
+    "state": "Uttar Pradesh",
+    "status": "MODELLED",
+    "population": 3721985
+   },
+   {
+    "pc": "Thiruvallur",
+    "pc_id": "tamil-nadu--thiruvallur",
+    "state": "Tamil Nadu",
+    "status": "MODELLED",
+    "population": 3317968
+   },
+   {
+    "pc": "North West Delhi",
+    "pc_id": "delhi--north-west-delhi",
+    "state": "Delhi",
+    "status": "MODELLED",
+    "population": 3284910
+   },
+   {
+    "pc": "Dhubri",
+    "pc_id": "assam--dhubri",
+    "state": "Assam",
+    "status": "MODELLED",
+    "population": 3264158
+   },
+   {
+    "pc": "West Delhi",
+    "pc_id": "delhi--west-delhi",
+    "state": "Delhi",
+    "status": "MODELLED",
+    "population": 3227354
+   }
+  ],
+  "least_populous": [
+   {
+    "pc": "Lakshadweep",
+    "pc_id": "lakshadweep--lakshadweep",
+    "state": "Lakshadweep",
+    "status": "EXACT",
+    "population": 64473
+   },
+   {
+    "pc": "Daman and Diu",
+    "pc_id": "dadra-and-nagar-haveli-and-daman-and-diu--daman-and-diu",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "status": "EXACT",
+    "population": 243247
+   },
+   {
+    "pc": "Ladakh",
+    "pc_id": "ladakh--ladakh",
+    "state": "Ladakh",
+    "status": "EXACT",
+    "population": 274289
+   },
+   {
+    "pc": "Dadra and Nagar Haveli",
+    "pc_id": "dadra-and-nagar-haveli-and-daman-and-diu--dadra-and-nagar-haveli",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "status": "EXACT",
+    "population": 343709
+   },
+   {
+    "pc": "Andaman and Nicobar Islands",
+    "pc_id": "andaman-and-nicobar-islands--andaman-and-nicobar-islands",
+    "state": "Andaman and Nicobar Islands",
+    "status": "EXACT",
+    "population": 380581
+   }
+  ],
+  "deviation_from_national_norm_pct": {
+   "max": 66.91000323236892,
+   "min": -97.10875045608373,
+   "pcs_more_than_10pct_above_norm": 178,
+   "pcs_more_than_10pct_below_norm": 143,
+   "pcs_more_than_25pct_above_norm": 32,
+   "pcs_more_than_25pct_below_norm": 42
+  },
+  "by_status": {
+   "EXACT": {
+    "n": 57,
+    "min": 64473.0,
+    "max": 3108367.0,
+    "max_min_ratio": 48.21191816729484,
+    "mean": 2041695.7192982456,
+    "median": 2243306.0,
+    "deciles": {
+     "p10": 877500.8000000003,
+     "p20": 1647716.2000000002,
+     "p30": 1877922.0,
+     "p40": 2093021.8,
+     "p50": 2243306.0,
+     "p60": 2359795.2,
+     "p70": 2507961.5999999996,
+     "p80": 2633653.8,
+     "p90": 2827917.8
+    },
+    "p25": 1827192.0,
+    "p75": 2562012.0
+   },
+   "MODELLED": {
+    "n": 486,
+    "min": 613926.5594405595,
+    "max": 3721985.4166666665,
+    "max_min_ratio": 6.062590646116248,
+    "mean": 2252013.0061728396,
+    "median": 2265842.4,
+    "deciles": {
+     "p10": 1776096.3116554436,
+     "p20": 1922002.9647058824,
+     "p30": 2080151.3080808083,
+     "p40": 2160917.64,
+     "p50": 2265842.4,
+     "p60": 2362431.0,
+     "p70": 2470685.3506944445,
+     "p80": 2567660.625,
+     "p90": 2718896.708333333
+    },
+    "p25": 2003239.05,
+    "p75": 2502199.285714286
+   }
+  }
+ },
+ "pc_estimate_2026_range_basis_ESTIMATE": {
+  "low_basis": {
+   "n": 543,
+   "min": 69410.7470012987,
+   "max": 4898588.312013087,
+   "max_min_ratio": 70.57391720508976,
+   "mean": 2755479.4657305367,
+   "median": 2726085.6905546733,
+   "deciles": {
+    "p10": 1941216.00876187,
+    "p20": 2222289.820739424,
+    "p30": 2418433.1429301044,
+    "p40": 2538859.4742181185,
+    "p50": 2726085.6905546733,
+    "p60": 2926174.458482334,
+    "p70": 3124901.589235412,
+    "p80": 3333739.234797052,
+    "p90": 3622172.0787091935
+   },
+   "p25": 2329899.2832570225,
+   "p75": 3244368.799137149
+  },
+  "high_basis": {
+   "n": 543,
+   "min": 70664.04425334575,
+   "max": 5150138.039496006,
+   "max_min_ratio": 72.88201650377746,
+   "mean": 2879202.958537902,
+   "median": 2833861.348957026,
+   "deciles": {
+    "p10": 1994702.1552172399,
+    "p20": 2286639.3187772646,
+    "p30": 2496967.085184788,
+    "p40": 2625091.379092544,
+    "p50": 2833861.348957026,
+    "p60": 3054662.8354603914,
+    "p70": 3284109.0703353654,
+    "p80": 3490670.346767577,
+    "p90": 3826486.987139258
+   },
+   "p25": 2397575.2226069546,
+   "p75": 3398066.2888730904
+  },
+  "most_populous_low": {
+   "pc": "Thiruvallur",
+   "pc_id": "tamil-nadu--thiruvallur",
+   "state": "Tamil Nadu",
+   "status": "MODELLED",
+   "population": 4898588
+  },
+  "most_populous_high": {
+   "pc": "Gurgaon",
+   "pc_id": "haryana--gurgaon",
+   "state": "Haryana",
+   "status": "MODELLED",
+   "population": 5150138
+  },
+  "least_populous_low": {
+   "pc": "Lakshadweep",
+   "pc_id": "lakshadweep--lakshadweep",
+   "state": "Lakshadweep",
+   "status": "EXACT",
+   "population": 69411
+  },
+  "least_populous_high": {
+   "pc": "Lakshadweep",
+   "pc_id": "lakshadweep--lakshadweep",
+   "state": "Lakshadweep",
+   "status": "EXACT",
+   "population": 70664
+  },
+  "national_people_per_seat_543_low": 2755479.4657305367,
+  "national_people_per_seat_543_high": 2879202.958537902,
+  "national_people_per_seat_gov816_low": 1833609.4974162763,
+  "national_people_per_seat_gov816_high": 1915940.20402706
+ },
+ "ac_derived_2011": {
+  "n": 4122,
+  "min": 8004.0,
+  "max": 1135186.3333333333,
+  "max_min_ratio": 141.82737797767783,
+  "mean": 293181.27802037844,
+  "median": 302794.6923076923,
+  "deciles": {
+   "p10": 62571.5,
+   "p20": 227396.08057670758,
+   "p30": 257253.31578947368,
+   "p40": 281459.125,
+   "p50": 302794.6923076923,
+   "p60": 316550.54545454547,
+   "p70": 343626.8214285714,
+   "p80": 393738.5,
+   "p90": 459605.125
+  },
+  "p25": 241081.0,
+  "p75": 365746.0,
+  "note": "4,122 territorial ACs; Sikkim Sangha non-territorial, excluded",
+  "most_populous": [
+   {
+    "state": "Uttar Pradesh",
+    "ac_no": 180,
+    "ac_name": "Rae Bareli",
+    "population": 1135186
+   },
+   {
+    "state": "Uttar Pradesh",
+    "ac_no": 179,
+    "ac_name": "Harchandpur",
+    "population": 1135186
+   },
+   {
+    "state": "Uttar Pradesh",
+    "ac_no": 177,
+    "ac_name": "Bachhrawan",
+    "population": 1135186
+   },
+   {
+    "state": "Jharkhand",
+    "ac_no": 19,
+    "ac_name": "Kodarma",
+    "population": 716259
+   },
+   {
+    "state": "Jharkhand",
+    "ac_no": 81,
+    "ac_name": "Bhawanathpur",
+    "population": 661392
+   }
+  ],
+  "least_populous": [
+   {
+    "state": "Arunachal Pradesh",
+    "ac_no": 41,
+    "ac_name": "Anini",
+    "population": 8004
+   },
+   {
+    "state": "Sikkim",
+    "ac_no": 29,
+    "ac_name": "Kabi\u2013Lungchok",
+    "population": 14570
+   },
+   {
+    "state": "Sikkim",
+    "ac_no": 30,
+    "ac_name": "Djongu",
+    "population": 14570
+   },
+   {
+    "state": "Sikkim",
+    "ac_no": 31,
+    "ac_name": "Lachen\u2013Mangan",
+    "population": 14570
+   },
+   {
+    "state": "Arunachal Pradesh",
+    "ac_no": 54,
+    "ac_name": "Namsang",
+    "population": 15996
+   }
+  ],
+  "status_counts": {
+   "MODELLED": 3961,
+   "PARTIAL": 149,
+   "EXACT": 12,
+   "NON-TERRITORIAL (no district allocation)": 1
+  }
+ },
+ "ac_estimate_2026_range_basis_ESTIMATE": {
+  "low_basis": {
+   "n": 4122,
+   "min": 8741.056687583558,
+   "max": 1397240.125547578,
+   "max_min_ratio": 159.84796523883904,
+   "mean": 362229.2319072777,
+   "median": 354309.6425713698,
+   "deciles": {
+    "p10": 77015.67847484398,
+    "p20": 245414.39856387168,
+    "p30": 294117.48751111404,
+    "p40": 328402.9899137328,
+    "p50": 354309.6425713698,
+    "p60": 387635.7840066451,
+    "p70": 426886.352578875,
+    "p80": 520927.3147084963,
+    "p90": 596767.8035996482
+   },
+   "p25": 272204.53031232394,
+   "p75": 458927.8715144571
+  },
+  "high_basis": {
+   "n": 4122,
+   "min": 8928.677396694426,
+   "max": 1465538.1614843146,
+   "max_min_ratio": 164.13832602204735,
+   "mean": 378476.24886059476,
+   "median": 366544.26066516386,
+   "deciles": {
+    "p10": 81248.09930522177,
+    "p20": 254734.01803752183,
+    "p30": 303566.3477087943,
+    "p40": 340205.857340485,
+    "p50": 366544.26066516386,
+    "p60": 401650.7634997866,
+    "p70": 451437.03991393774,
+    "p80": 541435.621504399,
+    "p90": 630980.205791957
+   },
+   "p25": 279357.2689271126,
+   "p75": 487769.4306247695
+  }
+ },
+ "per_state_malapportionment": {
+  "Andhra Pradesh": {
+   "ls_seats_today": 25,
+   "state_people_per_seat_2011_district_basis": 1975471.96,
+   "state_people_per_seat_2011_statescsv_basis": 1983084.12,
+   "deviation_from_national_norm_pct": -11.411251169181098,
+   "pc_derived_pop_min": 1591766,
+   "pc_derived_pop_max": 2389802,
+   "pc_derived_max_min_ratio": 1.5013527905606046,
+   "pc_status_counts": {
+    "MODELLED": 25
+   }
+  },
+  "Arunachal Pradesh": {
+   "ls_seats_today": 2,
+   "state_people_per_seat_2011_district_basis": 691863.5,
+   "state_people_per_seat_2011_statescsv_basis": 691863.5,
+   "deviation_from_national_norm_pct": -68.97383356091206,
+   "pc_derived_pop_min": 613927,
+   "pc_derived_pop_max": 769800,
+   "pc_derived_max_min_ratio": 1.2538966244772356,
+   "pc_status_counts": {
+    "MODELLED": 2
+   }
+  },
+  "Assam": {
+   "ls_seats_today": 14,
+   "state_people_per_seat_2011_district_basis": 2228969.714285714,
+   "state_people_per_seat_2011_statescsv_basis": 2228969.714285714,
+   "deviation_from_national_norm_pct": -0.04331007038980382,
+   "pc_derived_pop_min": 1170415,
+   "pc_derived_pop_max": 3264158,
+   "pc_derived_max_min_ratio": 2.78888955342051,
+   "pc_status_counts": {
+    "MODELLED": 10,
+    "EXACT": 4
+   }
+  },
+  "Bihar": {
+   "ls_seats_today": 40,
+   "state_people_per_seat_2011_district_basis": 2602486.3,
+   "state_people_per_seat_2011_statescsv_basis": 2602486.3,
+   "deviation_from_national_norm_pct": 16.70679707665768,
+   "pc_derived_pop_min": 2182718,
+   "pc_derived_pop_max": 3055221,
+   "pc_derived_max_min_ratio": 1.3997322510923424,
+   "pc_status_counts": {
+    "EXACT": 5,
+    "MODELLED": 35
+   }
+  },
+  "Chhattisgarh": {
+   "ls_seats_today": 11,
+   "state_people_per_seat_2011_district_basis": 2322290.727272727,
+   "state_people_per_seat_2011_statescsv_basis": 2322290.727272727,
+   "deviation_from_national_norm_pct": 4.141609760182776,
+   "pc_derived_pop_min": 2059247,
+   "pc_derived_pop_max": 2813450,
+   "pc_derived_max_min_ratio": 1.366251631253327,
+   "pc_status_counts": {
+    "MODELLED": 8,
+    "EXACT": 3
+   }
+  },
+  "Goa": {
+   "ls_seats_today": 2,
+   "state_people_per_seat_2011_district_basis": 729272.5,
+   "state_people_per_seat_2011_statescsv_basis": 729272.5,
+   "deviation_from_national_norm_pct": -67.29625140732274,
+   "pc_derived_pop_min": 711311,
+   "pc_derived_pop_max": 747234,
+   "pc_derived_max_min_ratio": 1.0505016454606801,
+   "pc_status_counts": {
+    "MODELLED": 2
+   }
+  },
+  "Gujarat": {
+   "ls_seats_today": 26,
+   "state_people_per_seat_2011_district_basis": 2324603.5384615385,
+   "state_people_per_seat_2011_statescsv_basis": 2324603.5384615385,
+   "deviation_from_national_norm_pct": 4.245326266236702,
+   "pc_derived_pop_min": 1890104,
+   "pc_derived_pop_max": 2770646,
+   "pc_derived_max_min_ratio": 1.465869558110103,
+   "pc_status_counts": {
+    "MODELLED": 24,
+    "EXACT": 2
+   }
+  },
+  "Haryana": {
+   "ls_seats_today": 10,
+   "state_people_per_seat_2011_district_basis": 2535146.2,
+   "state_people_per_seat_2011_statescsv_basis": 2535146.2,
+   "deviation_from_national_norm_pct": 13.686974307246045,
+   "pc_derived_pop_min": 2250492,
+   "pc_derived_pop_max": 3203916,
+   "pc_derived_max_min_ratio": 1.423651383165573,
+   "pc_status_counts": {
+    "MODELLED": 8,
+    "EXACT": 2
+   }
+  },
+  "Himachal Pradesh": {
+   "ls_seats_today": 4,
+   "state_people_per_seat_2011_district_basis": 1716150.5,
+   "state_people_per_seat_2011_statescsv_basis": 1716150.5,
+   "deviation_from_national_norm_pct": -23.040352544217193,
+   "pc_derived_pop_min": 1658955,
+   "pc_derived_pop_max": 1822434,
+   "pc_derived_max_min_ratio": 1.0985435074155587,
+   "pc_status_counts": {
+    "MODELLED": 4
+   }
+  },
+  "Jharkhand": {
+   "ls_seats_today": 14,
+   "state_people_per_seat_2011_district_basis": 2356295.285714286,
+   "state_people_per_seat_2011_statescsv_basis": 2356295.285714286,
+   "deviation_from_national_norm_pct": 5.666521957307621,
+   "pc_derived_pop_min": 1857357,
+   "pc_derived_pop_max": 2874679,
+   "pc_derived_max_min_ratio": 1.5477259976992392,
+   "pc_status_counts": {
+    "MODELLED": 13,
+    "EXACT": 1
+   }
+  },
+  "Karnataka": {
+   "ls_seats_today": 28,
+   "state_people_per_seat_2011_district_basis": 2181974.8928571427,
+   "state_people_per_seat_2011_statescsv_basis": 2181974.8928571427,
+   "deviation_from_national_norm_pct": -2.150762120422901,
+   "pc_derived_pop_min": 1852258,
+   "pc_derived_pop_max": 2749015,
+   "pc_derived_max_min_ratio": 1.4841426869721421,
+   "pc_status_counts": {
+    "MODELLED": 27,
+    "EXACT": 1
+   }
+  },
+  "Kerala": {
+   "ls_seats_today": 20,
+   "state_people_per_seat_2011_district_basis": 1670303.05,
+   "state_people_per_seat_2011_statescsv_basis": 1670303.05,
+   "deviation_from_national_norm_pct": -25.09635147248521,
+   "pc_derived_pop_min": 1550824,
+   "pc_derived_pop_max": 1826000,
+   "pc_derived_max_min_ratio": 1.1774386406157034,
+   "pc_status_counts": {
+    "MODELLED": 20
+   }
+  },
+  "Madhya Pradesh": {
+   "ls_seats_today": 29,
+   "state_people_per_seat_2011_district_basis": 2504372.724137931,
+   "state_people_per_seat_2011_statescsv_basis": 2504372.724137931,
+   "deviation_from_national_norm_pct": 12.306957896486107,
+   "pc_derived_pop_min": 2090922,
+   "pc_derived_pop_max": 2912620,
+   "pc_derived_max_min_ratio": 1.392983361194514,
+   "pc_status_counts": {
+    "MODELLED": 25,
+    "EXACT": 4
+   }
+  },
+  "Maharashtra": {
+   "ls_seats_today": 48,
+   "state_people_per_seat_2011_district_basis": 2341131.9375,
+   "state_people_per_seat_2011_statescsv_basis": 2341131.9375,
+   "deviation_from_national_norm_pct": 4.986531517762429,
+   "pc_derived_pop_min": 1818692,
+   "pc_derived_pop_max": 2878775,
+   "pc_derived_max_min_ratio": 1.582881684054373,
+   "pc_status_counts": {
+    "MODELLED": 47,
+    "EXACT": 1
+   }
+  },
+  "Manipur": {
+   "ls_seats_today": 2,
+   "state_people_per_seat_2011_district_basis": 1427897.0,
+   "state_people_per_seat_2011_statescsv_basis": 1427897.0,
+   "deviation_from_national_norm_pct": -35.96689234238495,
+   "pc_derived_pop_min": 1296690,
+   "pc_derived_pop_max": 1559104,
+   "pc_derived_max_min_ratio": 1.2023729040806248,
+   "pc_status_counts": {
+    "MODELLED": 2
+   }
+  },
+  "Meghalaya": {
+   "ls_seats_today": 2,
+   "state_people_per_seat_2011_district_basis": 1483444.5,
+   "state_people_per_seat_2011_statescsv_basis": 1483444.5,
+   "deviation_from_national_norm_pct": -33.47590101204994,
+   "pc_derived_pop_min": 1103542,
+   "pc_derived_pop_max": 1863347,
+   "pc_derived_max_min_ratio": 1.6885148005241304,
+   "pc_status_counts": {
+    "EXACT": 2
+   }
+  },
+  "Mizoram": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 1097206.0,
+   "state_people_per_seat_2011_statescsv_basis": 1097206.0,
+   "deviation_from_national_norm_pct": -50.796514089895005,
+   "pc_derived_pop_min": 1097206,
+   "pc_derived_pop_max": 1097206,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  },
+  "Nagaland": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 1978502.0,
+   "state_people_per_seat_2011_statescsv_basis": 1978502.0,
+   "deviation_from_national_norm_pct": -11.27537100588719,
+   "pc_derived_pop_min": 1978502,
+   "pc_derived_pop_max": 1978502,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  },
+  "Odisha": {
+   "ls_seats_today": 21,
+   "state_people_per_seat_2011_district_basis": 1998772.2857142857,
+   "state_people_per_seat_2011_statescsv_basis": 1998772.2857142857,
+   "deviation_from_national_norm_pct": -10.366363292170112,
+   "pc_derived_pop_min": 1686433,
+   "pc_derived_pop_max": 2259180,
+   "pc_derived_max_min_ratio": 1.3396202328480598,
+   "pc_status_counts": {
+    "MODELLED": 16,
+    "EXACT": 5
+   }
+  },
+  "Punjab": {
+   "ls_seats_today": 13,
+   "state_people_per_seat_2011_district_basis": 2134102.923076923,
+   "state_people_per_seat_2011_statescsv_basis": 2134102.923076923,
+   "deviation_from_national_norm_pct": -4.297549314960677,
+   "pc_derived_pop_min": 1997381,
+   "pc_derived_pop_max": 2249189,
+   "pc_derived_max_min_ratio": 1.126069499838721,
+   "pc_status_counts": {
+    "MODELLED": 12,
+    "EXACT": 1
+   }
+  },
+  "Rajasthan": {
+   "ls_seats_today": 25,
+   "state_people_per_seat_2011_district_basis": 2741937.48,
+   "state_people_per_seat_2011_statescsv_basis": 2741937.48,
+   "deviation_from_national_norm_pct": 22.960394095155127,
+   "pc_derived_pop_min": 2449453,
+   "pc_derived_pop_max": 3082377,
+   "pc_derived_max_min_ratio": 1.2583941881982343,
+   "pc_status_counts": {
+    "MODELLED": 23,
+    "EXACT": 2
+   }
+  },
+  "Sikkim": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 610577.0,
+   "state_people_per_seat_2011_statescsv_basis": 610577.0,
+   "deviation_from_national_norm_pct": -72.61907352262548,
+   "pc_derived_pop_min": 610577,
+   "pc_derived_pop_max": 610577,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  },
+  "Tamil Nadu": {
+   "ls_seats_today": 39,
+   "state_people_per_seat_2011_district_basis": 1849923.8461538462,
+   "state_people_per_seat_2011_statescsv_basis": 1849923.8461538462,
+   "deviation_from_national_norm_pct": -17.041374273383486,
+   "pc_derived_pop_min": 1267291,
+   "pc_derived_pop_max": 3317968,
+   "pc_derived_max_min_ratio": 2.618159218612613,
+   "pc_status_counts": {
+    "MODELLED": 36,
+    "EXACT": 3
+   }
+  },
+  "Telangana": {
+   "ls_seats_today": 17,
+   "state_people_per_seat_2011_district_basis": 2070234.0,
+   "state_people_per_seat_2011_statescsv_basis": 2059039.6470588236,
+   "deviation_from_national_norm_pct": -7.161709424100588,
+   "pc_derived_pop_min": 1835786,
+   "pc_derived_pop_max": 2383335,
+   "pc_derived_max_min_ratio": 1.2982644436385467,
+   "pc_status_counts": {
+    "MODELLED": 17
+   }
+  },
+  "Tripura": {
+   "ls_seats_today": 2,
+   "state_people_per_seat_2011_district_basis": 1836958.5,
+   "state_people_per_seat_2011_statescsv_basis": 1836958.5,
+   "deviation_from_national_norm_pct": -17.622796747194606,
+   "pc_derived_pop_min": 1806690,
+   "pc_derived_pop_max": 1867227,
+   "pc_derived_max_min_ratio": 1.0335070736089753,
+   "pc_status_counts": {
+    "MODELLED": 2
+   }
+  },
+  "Uttar Pradesh": {
+   "ls_seats_today": 80,
+   "state_people_per_seat_2011_district_basis": 2497654.2625,
+   "state_people_per_seat_2011_statescsv_basis": 2497654.2625,
+   "deviation_from_national_norm_pct": 12.00567287567915,
+   "pc_derived_pop_min": 1582132,
+   "pc_derived_pop_max": 3721985,
+   "pc_derived_max_min_ratio": 2.3525124456265107,
+   "pc_status_counts": {
+    "MODELLED": 70,
+    "EXACT": 10
+   }
+  },
+  "Uttarakhand": {
+   "ls_seats_today": 5,
+   "state_people_per_seat_2011_district_basis": 2017258.4,
+   "state_people_per_seat_2011_statescsv_basis": 2017258.4,
+   "deviation_from_national_norm_pct": -9.537365579990508,
+   "pc_derived_pop_min": 1625491,
+   "pc_derived_pop_max": 2444406,
+   "pc_derived_max_min_ratio": 1.503795571102311,
+   "pc_status_counts": {
+    "EXACT": 1,
+    "MODELLED": 4
+   }
+  },
+  "West Bengal": {
+   "ls_seats_today": 42,
+   "state_people_per_seat_2011_district_basis": 2173240.8333333335,
+   "state_people_per_seat_2011_statescsv_basis": 2173240.8333333335,
+   "deviation_from_national_norm_pct": -2.542435310979442,
+   "pc_derived_pop_min": 1843023,
+   "pc_derived_pop_max": 2861533,
+   "pc_derived_max_min_ratio": 1.552629481166018,
+   "pc_status_counts": {
+    "MODELLED": 42
+   }
+  },
+  "Andaman and Nicobar Islands": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 380581.0,
+   "state_people_per_seat_2011_statescsv_basis": 380581.0,
+   "deviation_from_national_norm_pct": -82.93309381177858,
+   "pc_derived_pop_min": 380581,
+   "pc_derived_pop_max": 380581,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  },
+  "Chandigarh": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 1055450.0,
+   "state_people_per_seat_2011_statescsv_basis": 1055450.0,
+   "deviation_from_national_norm_pct": -52.66903461718191,
+   "pc_derived_pop_min": 1055450,
+   "pc_derived_pop_max": 1055450,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  },
+  "Dadra and Nagar Haveli and Daman and Diu": {
+   "ls_seats_today": 2,
+   "state_people_per_seat_2011_district_basis": 293478.0,
+   "state_people_per_seat_2011_statescsv_basis": 293478.0,
+   "deviation_from_national_norm_pct": -86.8391709141895,
+   "pc_derived_pop_min": 243247,
+   "pc_derived_pop_max": 343709,
+   "pc_derived_max_min_ratio": 1.4130040658260945,
+   "pc_status_counts": {
+    "EXACT": 2
+   }
+  },
+  "Delhi": {
+   "ls_seats_today": 7,
+   "state_people_per_seat_2011_district_basis": 2398277.285714286,
+   "state_people_per_seat_2011_statescsv_basis": 2398277.285714286,
+   "deviation_from_national_norm_pct": 7.549177306875548,
+   "pc_derived_pop_min": 1524724,
+   "pc_derived_pop_max": 3284910,
+   "pc_derived_max_min_ratio": 2.1544294925411114,
+   "pc_status_counts": {
+    "MODELLED": 7
+   }
+  },
+  "Jammu and Kashmir": {
+   "ls_seats_today": 5,
+   "state_people_per_seat_2011_district_basis": 2453402.6,
+   "state_people_per_seat_2011_statescsv_basis": 2453402.6,
+   "deviation_from_national_norm_pct": 10.021235994804027,
+   "pc_derived_pop_min": 2095765,
+   "pc_derived_pop_max": 2680070,
+   "pc_derived_max_min_ratio": 1.278802489782967,
+   "pc_status_counts": {
+    "MODELLED": 5
+   }
+  },
+  "Ladakh": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 274289.0,
+   "state_people_per_seat_2011_statescsv_basis": 274289.0,
+   "deviation_from_national_norm_pct": -87.69968907680345,
+   "pc_derived_pop_min": 274289,
+   "pc_derived_pop_max": 274289,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  },
+  "Lakshadweep": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 64473.0,
+   "state_people_per_seat_2011_statescsv_basis": 64473.0,
+   "deviation_from_national_norm_pct": -97.10875045608373,
+   "pc_derived_pop_min": 64473,
+   "pc_derived_pop_max": 64473,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  },
+  "Puducherry": {
+   "ls_seats_today": 1,
+   "state_people_per_seat_2011_district_basis": 1247953.0,
+   "state_people_per_seat_2011_statescsv_basis": 1247953.0,
+   "deviation_from_national_norm_pct": -44.03636340671373,
+   "pc_derived_pop_min": 1247953,
+   "pc_derived_pop_max": 1247953,
+   "pc_derived_max_min_ratio": 1.0,
+   "pc_status_counts": {
+    "EXACT": 1
+   }
+  }
+ },
+ "national_estimate_ESTIMATE": {
+  "2026": {
+   "constant": 1563204015,
+   "damped": 1496428541,
+   "low": 1496225350,
+   "high": 1563407206
+  },
+  "2029": {
+   "constant": 1647697372,
+   "damped": 1562908953,
+   "low": 1562670786,
+   "high": 1647935540
+  }
+ },
+ "state_estimate_2026_ESTIMATE": {
+  "Andhra Pradesh": {
+   "low": 55257581,
+   "high": 56460900
+  },
+  "Arunachal Pradesh": {
+   "low": 1917983,
+   "high": 2064113
+  },
+  "Assam": {
+   "low": 38308804,
+   "high": 39717861
+  },
+  "Bihar": {
+   "low": 140078593,
+   "high": 146417792
+  },
+  "Chhattisgarh": {
+   "low": 33411694,
+   "high": 35220350
+  },
+  "Goa": {
+   "low": 1604928,
+   "high": 1642249
+  },
+  "Gujarat": {
+   "low": 75539332,
+   "high": 79513834
+  },
+  "Haryana": {
+   "low": 32312489,
+   "high": 33786021
+  },
+  "Himachal Pradesh": {
+   "low": 8009712,
+   "high": 8246763
+  },
+  "Jharkhand": {
+   "low": 42509948,
+   "high": 45020150
+  },
+  "Karnataka": {
+   "low": 74282377,
+   "high": 77783155
+  },
+  "Kerala": {
+   "low": 35550621,
+   "high": 36018453
+  },
+  "Madhya Pradesh": {
+   "low": 91994219,
+   "high": 95898380
+  },
+  "Maharashtra": {
+   "low": 137442618,
+   "high": 142551736
+  },
+  "Manipur": {
+   "low": 3548067,
+   "high": 3729208
+  },
+  "Meghalaya": {
+   "low": 4022810,
+   "high": 4303412
+  },
+  "Mizoram": {
+   "low": 1448265,
+   "high": 1545038
+  },
+  "Nagaland": {
+   "low": 2009649,
+   "high": 2099282
+  },
+  "Odisha": {
+   "low": 49145949,
+   "high": 51207510
+  },
+  "Punjab": {
+   "low": 32831701,
+   "high": 33884020
+  },
+  "Rajasthan": {
+   "low": 86571581,
+   "high": 92107132
+  },
+  "Sikkim": {
+   "low": 708102,
+   "high": 733258
+  },
+  "Tamil Nadu": {
+   "low": 88237411,
+   "high": 90490083
+  },
+  "Telangana": {
+   "low": 42190434,
+   "high": 43674961
+  },
+  "Tripura": {
+   "low": 4352073,
+   "high": 4527746
+  },
+  "Uttar Pradesh": {
+   "low": 251300499,
+   "high": 264863851
+  },
+  "Uttarakhand": {
+   "low": 12703365,
+   "high": 13411866
+  },
+  "West Bengal": {
+   "low": 106696341,
+   "high": 111321039
+  },
+  "Andaman and Nicobar Islands": {
+   "low": 413606,
+   "high": 425042
+  },
+  "Chandigarh": {
+   "low": 1280484,
+   "high": 1338970
+  },
+  "Dadra and Nagar Haveli and Daman and Diu": {
+   "low": 1027830,
+   "high": 1150722
+  },
+  "Delhi": {
+   "low": 21419071,
+   "high": 22698217
+  },
+  "Jammu and Kashmir": {
+   "low": 15994000,
+   "high": 17308691
+  },
+  "Ladakh": {
+   "low": 325126,
+   "high": 342711
+  },
+  "Lakshadweep": {
+   "low": 69411,
+   "high": 70664
+  },
+  "Puducherry": {
+   "low": 1708677,
+   "high": 1832027
+  }
+ }
+}

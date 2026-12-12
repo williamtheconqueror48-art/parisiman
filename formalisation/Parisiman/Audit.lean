@@ -2,6 +2,7 @@ import Parisiman.Basic
 import Parisiman.Checks
 import Parisiman.Counterfactual
 import Parisiman.Constituencies
+import Parisiman.Districts
 
 /-! Axiom audit: printed at build time.  Expected: only
 Lean's standard axioms (propext, Classical.choice,
@@ -28,6 +29,24 @@ namespace Parisiman
 #print axioms cf_largest_remainder_816_verified
 #print axioms cf_dhondt_jefferson_816_verified
 #print axioms constituencies_count
+#print axioms impliedMilli_spec
+#print axioms sum_le_sum
+#print axioms districts_count
+#print axioms districts_pop_total
+#print axioms district_mapping_status_counts
+#print axioms khammam_basis
+#print axioms dist_milli_ls_today
+#print axioms dist_milli_ls_gov816
+#print axioms dist_milli_ls_ceiling850
+#print axioms dist_milli_assembly_ceil
+#print axioms districts2001_pop_total
+#print axioms growth_comparability_counts
+#print axioms pc_derived_status_counts
+#print axioms pc_derived_unevenness
+#print axioms state_norm_unevenness
+#print axioms estimate_2026_range_ESTIMATE
+#print axioms estimate_2029_range_ESTIMATE
+#print axioms estimate_range_conditional_ESTIMATE
 #print axioms alabama_paradox_witness
 
 end Parisiman

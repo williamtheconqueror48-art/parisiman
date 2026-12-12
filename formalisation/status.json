@@ -6,7 +6,8 @@
  "data_sources": {
   "states": "data/states.json",
   "government_list": "law/law.json seat_scenarios.government (REPORTED)",
-  "constituencies": "data/constituencies.json"
+  "constituencies": "data/constituencies.json",
+  "districts": "data/districts/district-seats.csv + districts-2011/2001.csv + district-growth-2001-2011.csv + district-projections.csv + pc-derived-full.csv"
  },
  "premises": {
   "P1": "Uniform +50% each State/UT, LS and assemblies (Art.334A(1) proviso; Delimitation Act s.10) \u2014 CONFIRMED primary",
@@ -22,7 +23,9 @@
   "P11": "PRS 824 = halves up, modelling convention, not law",
   "P12": "UT assembly floors: Delhi 70, Puducherry 30 (+5 nominated after readjustment), J&K 114 incl. 24 PoK vacant; nominated-member denominator unspecified",
   "P13": "Census basis 'latest published at commencement' = 2011 (never named in text); freeze 'until the year 2051'",
-  "P14": "PC-level pop2011 FOUND 10/543 (single-PC territories); rest NOT_FOUND, nothing modelled"
+  "P14": "PC-level pop2011 FOUND 10/543 (single-PC territories); rest NOT_FOUND, nothing modelled",
+  "P15": "District allocation model: implied seats = district pop2011 x state seats / district-sum state pop2011 (Khammam basis: AP 49386799 / Telangana 35193978, +/-190304 vs state layer); mapping status EXACT 335 / MODELLED 283 / PARTIAL 22, PC derived EXACT 57 / MODELLED 486 \u2014 MODELLED/PARTIAL rows are modelled allocations, not exact identities; districts do not own seats",
+  "P16": "Projection ESTIMATE: district 2026/2029 ranges are min/max of constant 2001-2011 growth vs TFR-damped growth paths (district-projections.csv); theorems verify endpoint arithmetic conditional on those inputs, never census fact"
  },
  "interpretation_flags": [
   "women = nearest integer ('as nearly as may be'); women_ceil / women_floor variants alongside (site convention is ceil)",
@@ -30,7 +33,10 @@
   "gov816 assembly figures use ceil rule (government list is Lok Sabha only)",
   "ceiling850 is a bound-filling LR scaling, not a proposal; it breaches the 815 States sub-ceiling",
   "counterfactual apportionments are labelled counterfactual; pure population apportionment is not the Acts' scheme",
-  "assembly seats are elected seats; nominated members excluded (denominator unspecified, P12)"
+  "assembly seats are elected seats; nominated members excluded (denominator unspecified, P12)",
+  "district implied seats verified as milli-floors floor(pop*seats*1000/district-sum pop); exact rationals sum to scenario totals, milli sums lose <640 milli-seats (P15)",
+  "PC derived populations encoded rounded to whole persons; unevenness conditional on MODELLED derived inputs (P15)",
+  "2026/2029 figures are ESTIMATE range endpoints conditional on P16 inputs, not forecasts or census fact"
  ],
  "theorems": [
   {
@@ -387,6 +393,117 @@
     "COUNTERFACTUAL",
     "P13",
     "P5 data snapshot 2026-12-12 (data/states.json)"
+   ]
+  },
+  {
+   "name": "Parisiman.districts_pop_total",
+   "statement": "640 Census-2011 districts sum to 1210854977; per-state district counts and population sums reconciled (36 units)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)",
+    "P5 data snapshot 2026-12-12 (data/states.json)"
+   ]
+  },
+  {
+   "name": "Parisiman.district_mapping_status_counts",
+   "statement": "district mapping status EXACT 335 + MODELLED 283 + PARTIAL 22 = 640",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)"
+   ]
+  },
+  {
+   "name": "Parisiman.khammam_basis",
+   "statement": "district-sum vs state-layer pop2011 differ only AP/Telangana, by exactly 190304 each way (Khammam mandal transfer)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)",
+    "P5 data snapshot 2026-12-12 (data/states.json)"
+   ]
+  },
+  {
+   "name": "Parisiman.dist_milli_ls_today",
+   "statement": "district implied LS milli-floors today sum 542689 (exact total 543; floor loss <640 milli-seats)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)"
+   ]
+  },
+  {
+   "name": "Parisiman.dist_milli_ls_gov816",
+   "statement": "district implied LS milli-floors gov816 sum 815671 (exact total 816)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)",
+    "P10 government list REPORTED"
+   ]
+  },
+  {
+   "name": "Parisiman.dist_milli_ls_ceiling850",
+   "statement": "district implied LS milli-floors ceiling850 sum 849692 (exact total 850; prs824/floor805/halfeven821/counterfactual likewise in Districts.lean)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)",
+    "P7 Art.81(1) ceiling"
+   ]
+  },
+  {
+   "name": "Parisiman.dist_milli_assembly_ceil",
+   "statement": "district implied assembly milli-floors ceil sum 6187683 (exact total 6188; today 4123/floor 6181/half-even 6183 likewise)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)",
+    "P1"
+   ]
+  },
+  {
+   "name": "Parisiman.districts2001_pop_total",
+   "statement": "593 Census-2001 districts sum to 1028737436; per-2001-state counts and sums reconciled (35 units)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)"
+   ]
+  },
+  {
+   "name": "Parisiman.growth_comparability_counts",
+   "statement": "growth units 558 comparable + 28 NON-COMPARABLE = 586; unit sums recover both census totals",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)"
+   ]
+  },
+  {
+   "name": "Parisiman.pc_derived_status_counts",
+   "statement": "PC derived pop status EXACT 57 + MODELLED 486 = 543 (supersedes P14 coverage for derived populations; exact rationals sum to 1210854977, rounded rows to 1210854982)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)"
+   ]
+  },
+  {
+   "name": "Parisiman.pc_derived_unevenness",
+   "statement": "PC derived pop max 3721985 (MODELLED) / min 64473 (EXACT), ratio milli-floor 57729; national norm floor 2229935 people/seat \u2014 conditional on derived inputs",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)"
+   ]
+  },
+  {
+   "name": "Parisiman.state_norm_unevenness",
+   "statement": "state people-per-seat norm max Rajasthan / min Lakshadweep, ratio milli-floor 42528 (district-sum basis)",
+   "premises": [
+    "P15 district allocation model (mapping status; district-sum denominator, Khammam basis)",
+    "P5 data snapshot 2026-12-12 (data/states.json)"
+   ]
+  },
+  {
+   "name": "Parisiman.estimate_2026_range_ESTIMATE",
+   "statement": "ESTIMATE 2026 national range 1496225349\u20131563407214 = sums of district endpoints; growth-factor milli-floors 1235/1291 vs 2011",
+   "premises": [
+    "P16 projection ESTIMATE (constant vs TFR-damped paths); not census fact"
+   ]
+  },
+  {
+   "name": "Parisiman.estimate_2029_range_ESTIMATE",
+   "statement": "ESTIMATE 2029 national range 1562670782\u20131647935530 = sums of district endpoints; growth-factor milli-floors 1290/1360 vs 2011",
+   "premises": [
+    "P16 projection ESTIMATE; not census fact"
+   ]
+  },
+  {
+   "name": "Parisiman.estimate_range_conditional_ESTIMATE",
+   "statement": "conditional: pointwise low \u2264 high ESTIMATE endpoints imply national low sum \u2264 high sum (2026 and 2029)",
+   "premises": [
+    "P16 projection ESTIMATE; hypothesis is the estimate input"
    ]
   }
  ],
@@ -8062,11 +8179,35 @@
    }
   ]
  },
+ "district_coverage": {
+  "districts": 640,
+  "exact": 335,
+  "modelled": 283,
+  "partial": 22,
+  "pc_exact": 57,
+  "pc_modelled": 486,
+  "growth_units": 586,
+  "growth_comparable": 558,
+  "growth_noncomparable": 28,
+  "districts_2001": 593,
+  "pop2011_total": 1210854977,
+  "pop2001_total": 1028737436,
+  "khammam_delta": 190304,
+  "estimate_national_ESTIMATE": {
+   "2026_low": 1496225349,
+   "2026_high": 1563407214,
+   "2029_low": 1562670782,
+   "2029_high": 1647935530,
+   "note": "sums of rounded district ESTIMATE endpoints; conditional on P16, not census fact"
+  },
+  "note": "district detail in data/districts/*.csv; implied seats are population-share arithmetic (milli-floors verified), districts do not own seats"
+ },
  "record_counts": {
   "states_verified": 36,
   "constituencies_verified": 543,
   "constituencies_pop_verified": 10,
-  "total": 579
+  "districts_verified": 640,
+  "total": 1219
  },
  "odd_ls_units": [
   "Andhra Pradesh",
@@ -8101,6 +8242,7 @@
  "exact_fifty_percent_total": 814.5,
  "axiom_audit": {
   "build_exit_code": 0,
+  "build_seconds": 132.4,
   "sorry_admit_free": true,
   "sorryAx_present": false,
   "theorems": {
@@ -8157,6 +8299,44 @@
    "Parisiman.cf_largest_remainder_816_verified": [],
    "Parisiman.cf_dhondt_jefferson_816_verified": [],
    "Parisiman.constituencies_count": [],
+   "Parisiman.impliedMilli_spec": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "Parisiman.sum_le_sum": [
+    "propext",
+    "Quot.sound"
+   ],
+   "Parisiman.districts_count": [],
+   "Parisiman.districts_pop_total": [],
+   "Parisiman.district_mapping_status_counts": [],
+   "Parisiman.khammam_basis": [
+    "propext"
+   ],
+   "Parisiman.dist_milli_ls_today": [
+    "propext"
+   ],
+   "Parisiman.dist_milli_ls_gov816": [
+    "propext"
+   ],
+   "Parisiman.dist_milli_ls_ceiling850": [
+    "propext"
+   ],
+   "Parisiman.dist_milli_assembly_ceil": [
+    "propext"
+   ],
+   "Parisiman.districts2001_pop_total": [],
+   "Parisiman.growth_comparability_counts": [],
+   "Parisiman.pc_derived_status_counts": [],
+   "Parisiman.pc_derived_unevenness": [],
+   "Parisiman.state_norm_unevenness": [],
+   "Parisiman.estimate_2026_range_ESTIMATE": [],
+   "Parisiman.estimate_2029_range_ESTIMATE": [],
+   "Parisiman.estimate_range_conditional_ESTIMATE": [
+    "propext",
+    "Quot.sound"
+   ],
    "Parisiman.alabama_paradox_witness": [
     "propext"
    ]

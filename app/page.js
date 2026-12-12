@@ -1,4 +1,5 @@
 import Explorer from '../components/Explorer';
+import Districts from '../components/Districts';
 import summary from '../data/summary.json';
 import law from '../data/law-baked.json';
 import status from '../data/status-baked.json';
@@ -64,6 +65,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="block" id="districts">
+        <div className="wrap wide">
+          <span className="label">Districts · growth · unevenness</span>
+          <h2>640 districts, and what the freeze contains.</h2>
+          <p>
+            Below the state arithmetic sits the district layer: every Census-2011
+            district's population, its 2001–2011 growth on comparable boundaries,
+            the constituencies it feeds, and its implied seat weight in both
+            legislatures under each scenario. Projected 2026 and 2029 populations
+            are a mechanical <strong>ESTIMATE</strong> bracket — hatched, dashed and
+            labelled wherever they appear, never dressed as census fact — and the
+            bracket overshoots published GoI and UN projections, which is stated
+            where the numbers are, not buried here.
+          </p>
+          <Districts />
+        </div>
+      </section>
+
       <section className="block" id="law">
         <div className="wrap">
           <span className="label">The law · read in the Gazette</span>
@@ -110,10 +129,10 @@ export default function Home() {
               four UTs, and raises other single-seat units to two. PRS rounds every
               half up to 824. Both are readings. The law, as enacted, underdetermines
               the size of the next Lok Sabha by at least nineteen seats: halves down
-              gives 805, half-even 821, halves up 824 \u2014 all consistent rules, none
+              gives 805, half-even 821, halves up 824 — all consistent rules, none
               stated. And the government list follows no uniform rule at all, proved
-              in Lean: Mizoram 1 \u2192 2 but Andaman &amp; Nicobar 1 \u2192 1; Dadra &amp; Nagar
-              Haveli and Daman &amp; Diu 2 \u2192 2 but Arunachal Pradesh 2 \u2192 3
+              in Lean: Mizoram 1 → 2 but Andaman &amp; Nicobar 1 → 1; Dadra &amp; Nagar
+              Haveli and Daman &amp; Diu 2 → 2 but Arunachal Pradesh 2 → 3
               (Parisiman.gov816_not_uniform_rule, gov816_not_any_rounding).
             </p>
           </div>
@@ -128,9 +147,9 @@ export default function Home() {
             The seat arithmetic on this page is formalised in Lean 4 in the repository:
             scenario totals, the women's one-third, SC/ST proportion, ceilings, the
             clubbing factor, the counterfactual apportionment (with an Alabama-paradox
-            witness: a 544 \u2192 545 house costs Mizoram its seat), and the
-            integral-multiple conflict as an explicit incompatibility \u2014 incompatible
-            for 13\u201315 units depending on the rounding rule, Rajasthan's 300-not-a-
+            witness: a 544 → 545 house costs Mizoram its seat), and the
+            integral-multiple conflict as an explicit incompatibility — incompatible
+            for 13–15 units depending on the rounding rule, Rajasthan's 300-not-a-
             multiple-of-38 the proved exemplar.
             {theorems.length
               ? ` ${theorems.length} theorems are recorded in the formalisation status file${status.checked ? ', kernel-checked by lake build (Lean 4.36, no native_decide, no Mathlib)' : ' — kernel check via lake build is recorded in the status file and labelled there, not assumed here'}.`
@@ -178,7 +197,9 @@ cd parisiman/formalisation && lake build   # kernel-checks every proved theorem`
               <h3>Limits</h3>
               <ul className="plain">
                 <li>Future constituency boundaries are the Commission's. Nothing here predicts or proposes them.</li>
-                <li>Constituency-level 2011 population is established for only 10 of 543 constituencies (single-constituency territories); the other 533 are labelled NOT ESTABLISHED, never estimated silently. People-per-seat figures are exact state norms: state population over state seats.</li>
+                <li>Published constituency-level 2011 population is established for only 10 of 543 constituencies (single-constituency territories). The district layer now derives all 543 from district populations allocated by assembly-constituency share — 57 EXACT, 486 MODELLED, labelled as such wherever shown, summing exactly to 1,210,854,977. Modelled is not published fact, and the distinction is carried on every figure.</li>
+                <li>District implied seats are population-share arithmetic on the district-sum basis (so they sum exactly to state seats); districts do not own seats. Projected 2026/2029 populations are a mechanical ESTIMATE bracket — constant vs fertility-damped 2001–2011 growth, no migration model — which overshoots GoI Technical Group and UN WPP 2024 national projections; use the distribution, not the level.</li>
+                <li>No district-boundary choropleth: the DataMeet Census-2011 district polygons used to cross-check the mapping were not retained in this repository, so the district layer is table and detail, not an invented map. Constituency geometry above remains the mapped layer.</li>
                 <li>Andhra Pradesh / Telangana 2011 populations use the published Census-2011 split (49,577,103 / 35,003,674), which excludes the 327 Khammam villages transferred to AP in 2014; on strict 2014 boundaries the pair would be 49,386,799 / 35,193,978.</li>
                 <li>Geometry: DataMeet community / Arun Ganesh / Shijith P. K. via india-geodata, CC BY-SA 2.5 India base with Unlicense supplements; share-alike applies to the geometry. Community geometry, not a certified boundary survey.</li>
                 <li>SC/ST counts use today's reserved share as the proportion where SC/ST population shares are absent from ingested data; the Acts refix by 2011 population proportion.</li>
@@ -195,6 +216,8 @@ cd parisiman/formalisation && lake build   # kernel-checks every proved theorem`
                 <li>PRS Legislative Research, <em>Issues for Consideration: Delimitation Bills of November 2026</em>, 30 Nov 2026.</li>
                 <li>Law Minister's state-wise 816 list, 28 Nov 2026 (REPORTED, two reproductions cross-checked).</li>
                 <li>Census of India 2011, state populations.</li>
+                <li>Census 2011 district populations (640 districts), reconciled district-by-district to the official final PCA state totals, delta zero; Census 2001 district figures, MOSPI Statistical Abstract 2006, Tables 1.1–1.2 (final total 1,028,737,436).</li>
+                <li>SRS total fertility rates 2009–11 and 2019–21 (damping factor); DataMeet Census-2011 district polygons (CC BY 2.5 India) for mapping cross-checks; GoI Technical Group (2020) and UN WPP 2024 projections as the stated comparators the ESTIMATE bracket overshoots.</li>
               </ul>
             </div>
           </div>

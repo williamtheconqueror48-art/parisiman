@@ -39,6 +39,7 @@ export default function RootLayout({ children }) {
             <a className="wordmark" href="/">PARISIMAN<span className="dev">परिसीमन</span></a>
             <nav>
               <a href="/#map">Map</a>
+              <a href="/#districts">Districts</a>
               <a href="/#formulas">Formulas</a>
               <a href="/#law">The law</a>
               <a href="/#method">Method</a>

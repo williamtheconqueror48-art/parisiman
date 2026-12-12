@@ -112,6 +112,41 @@ footer.site p { margin: 0; font-size: 15px; color: var(--muted); max-width: 62ch
 .formula .worked { font-size: 17px; }
 .flag { font-family: var(--sans); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); padding: 2px 7px; margin-left: 8px; vertical-align: 2px; }
 .pending-box { border: 1px solid var(--hairline); padding: 26px; max-width: 820px; background: var(--panel); }
+/* Districts + growth layer. ESTIMATE is never dressed as census fact:
+   hatched ground, muted italic mono, and the word ESTIMATE on the figure. */
+.badge {
+  font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid var(--hairline); color: var(--muted); padding: 2px 7px; white-space: nowrap;
+}
+.badge.exact { border-color: var(--ink); color: var(--ink); }
+.badge.partial { border-color: var(--accent); color: var(--accent); }
+.badge.estimate, .est-cell {
+  background-image: repeating-linear-gradient(45deg, transparent 0 5px, color-mix(in srgb, var(--muted) 22%, transparent) 5px 6px);
+}
+.badge.estimate { border-style: dashed; color: var(--muted); }
+.est { font-family: var(--mono); font-size: .92em; font-style: italic; color: var(--muted); }
+td.est-cell { font-family: var(--mono); font-size: 12.5px; font-style: italic; color: var(--muted); }
+.district-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; margin-top: 22px; }
+.district-scroll table.account { font-size: 15px; }
+.district-scroll table.account th { font-size: 11px; }
+@media (max-width: 920px) { .district-grid { grid-template-columns: 1fr; } }
+.district-scroll { overflow: auto; max-height: 720px; border: 1px solid var(--hairline); }
+.district-scroll table.account th {
+  position: sticky; top: 0; background: var(--bg); z-index: 2;
+  box-shadow: inset 0 -1px 0 var(--hairline);
+}
+.district-scroll table.account th, .district-scroll table.account td { padding-left: 9px; padding-right: 4px; }
+.district-scroll table.account td.n, .district-scroll table.account th.n { padding-right: 9px; }
+.district-scroll tbody tr { cursor: pointer; }
+.district-scroll tbody tr:hover td { background: var(--panel); }
+.district-scroll tbody tr.selected td { background: var(--panel); box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--ink); }
+th button.sort {
+  font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit;
+  background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit;
+}
+th button.sort:hover { color: var(--ink); }
+.district-panel { position: sticky; top: 76px; }
+@media (max-width: 920px) { .district-panel { position: static; } }
 @media (max-width: 640px) {
   header.site nav { gap: 13px; font-size: 12px; }
   header.site .snap { display: none; }

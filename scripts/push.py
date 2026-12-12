@@ -20,7 +20,7 @@ REPO = "williamtheconqueror48-art/parisiman"
 DESCRIPTION = ("PARISIMAN: India's delimitation, made checkable. Every formula in the "
                "2026 laws formalised in Lean 4 — 543 constituencies mapped, seat "
                "arithmetic proved, rounding ambiguity shown, not hidden.")
-SKIP_DIRS = {"node_modules", ".next", ".git", "out", ".lake", ".vercel", "__pycache__"}
+SKIP_DIRS = {"node_modules", ".next", ".git", "out", ".lake", ".vercel", "__pycache__", "raw", "raw-2001", "raw-projection"}
 SKIP_FILES = {".DS_Store", "tsconfig.tsbuildinfo"}
 
 
