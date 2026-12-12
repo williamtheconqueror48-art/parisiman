@@ -53,6 +53,8 @@ export default function Explorer() {
     if (lawSc?.government?.per_state) base.gov816 = lawSc.government.per_state;
     if (lawSc?.prs?.per_state) base.prs824 = lawSc.prs.per_state;
     const s = data?.status?.site_scenarios || data?.status?.scenarios;
+    if (data?.status?.scenarios?.floor?.per_state) base.floor805 = data.status.scenarios.floor.per_state;
+    if (data?.status?.scenarios?.nearest_half_even?.per_state) base.halfeven821 = data.status.scenarios.nearest_half_even.per_state;
     if (!s) return Object.keys(base).length ? base : null;
     // Accept {gov816:{State:seats}} or [{id, per_state:{...}}] shapes.
     if (Array.isArray(s)) {
@@ -406,7 +408,10 @@ function Formulas({ fs, seats, theoremFor }) {
       flag: 'Not in the Acts — a measuring rod',
       body: <>What 816 seats by 2011 population alone would give {fs.name}: see the
         Population-formula scenario in the table above. The gap between that column
-        and the 816 column is the size of the freeze, in seats.</> },
+        and the 816 column is the size of the freeze, in seats. Largest-remainder
+        apportionment carries its own pathology, proved here: the Alabama paradox
+        \u2014 growing the house from 544 to 545 costs Mizoram its seat
+        (Parisiman.alabama_paradox_witness).</> },
     { title: 'The integral-multiple conflict', kw: 'rajasthan_integral_multiple',
       stmt: `assembly' must be an integral multiple of Lok Sabha seats' (Delimitation Act s.8 proviso)`,
       flag: 'CONFLICT — no priority rule in the Acts',

@@ -109,7 +109,12 @@ export default function Home() {
               816 rounds Madhya Pradesh, Odisha, Chhattisgarh and J&amp;K down, freezes
               four UTs, and raises other single-seat units to two. PRS rounds every
               half up to 824. Both are readings. The law, as enacted, underdetermines
-              the size of the next Lok Sabha by at least nineteen seats.
+              the size of the next Lok Sabha by at least nineteen seats: halves down
+              gives 805, half-even 821, halves up 824 \u2014 all consistent rules, none
+              stated. And the government list follows no uniform rule at all, proved
+              in Lean: Mizoram 1 \u2192 2 but Andaman &amp; Nicobar 1 \u2192 1; Dadra &amp; Nagar
+              Haveli and Daman &amp; Diu 2 \u2192 2 but Arunachal Pradesh 2 \u2192 3
+              (Parisiman.gov816_not_uniform_rule, gov816_not_any_rounding).
             </p>
           </div>
         </div>
@@ -122,9 +127,11 @@ export default function Home() {
           <p>
             The seat arithmetic on this page is formalised in Lean 4 in the repository:
             scenario totals, the women's one-third, SC/ST proportion, ceilings, the
-            clubbing factor, the counterfactual apportionment, and the
-            integral-multiple conflict as an explicit incompatibility — proved where
-            the kernel has checked it, labelled pending where it has not.
+            clubbing factor, the counterfactual apportionment (with an Alabama-paradox
+            witness: a 544 \u2192 545 house costs Mizoram its seat), and the
+            integral-multiple conflict as an explicit incompatibility \u2014 incompatible
+            for 13\u201315 units depending on the rounding rule, Rajasthan's 300-not-a-
+            multiple-of-38 the proved exemplar.
             {theorems.length
               ? ` ${theorems.length} theorems are recorded in the formalisation status file${status.checked ? ', kernel-checked by lake build (Lean 4.36, no native_decide, no Mathlib)' : ' — kernel check via lake build is recorded in the status file and labelled there, not assumed here'}.`
               : ' Theorem inventory loads from the formalisation status file at ingestion.'}
