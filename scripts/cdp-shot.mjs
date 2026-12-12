@@ -319,9 +319,9 @@ async function main() {
   } else {
     await new Promise((r) => setTimeout(r, 1500)); // page pre-loaded by chrome launch
   }
-  await new Promise((r) => setTimeout(r, 1200)); // let client fetch settle
+  await new Promise((r) => setTimeout(r, parseInt(process.env.WAIT_MS || "1200", 10))); // let client fetch settle
   if (process.env.SCROLL_Y) {
-    await send("Runtime.evaluate", { expression: `window.scrollTo(0, ${parseInt(process.env.SCROLL_Y, 10) || 0})` });
+    await send("Runtime.evaluate", { expression: `document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0, ${parseInt(process.env.SCROLL_Y, 10) || 0})` });
     await new Promise((r) => setTimeout(r, 900));
   }
   const res = await send("Page.captureScreenshot", { format: "png" });
