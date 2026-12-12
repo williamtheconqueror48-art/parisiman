@@ -1,0 +1,255 @@
+{
+  "provisions": [
+    {
+      "id": "commencement-107",
+      "title": "Commencement by notification (all three Acts)",
+      "citation": "107th Amendment Act s.1(2); Delimitation Act s.1(2); UT Laws (Amendment) Act s.1(2)",
+      "quote": "It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.",
+      "summary": "Assent 12 Dec 2026 (Gazette). Commencement notified same day, 12 Dec 2026, per PTI/Live Law reporting quoting the notification; primary commencement notifications not separately obtained.",
+      "label": "REPORTED (assent CONFIRMED primary)"
+    },
+    {
+      "id": "ls-ceiling",
+      "title": "Lok Sabha ceiling 850 = 815 + 35",
+      "citation": "Art.81(1) as amended by 107th Amendment Act s.4(a)",
+      "quote": "in sub-clause (a), for the words 'five hundred and thirty', the words 'eight hundred and fifteen' shall be substituted; in sub-clause (b), for the word 'twenty', the word 'thirty-five' shall be substituted",
+      "summary": "Ceiling only, not seat count. 815 states + 35 UTs = 850.",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "assembly-ceiling",
+      "title": "State Assembly ceiling 650",
+      "citation": "Art.170(1) as amended by 107th Amendment Act s.6(a)",
+      "quote": "for the words 'five hundred', the words 'six hundred and fifty' shall be substituted",
+      "summary": "Art.170 only; Art.171 (Legislative Councils) untouched. No UT-assembly ceiling in Constitution; UT floors in UT Act.",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "fifty-percent",
+      "title": "Uniform 50% increase",
+      "citation": "New Art.334A(1) proviso (107th Amendment Act s.9); Delimitation Act s.10",
+      "quote": "the delimitation so undertaken shall provide for an increase of fifty per cent. in (a) the number of seats allocated to each State and Union territory in the House of the People; and (b) the total number of seats in the Legislative Assembly of each State and Union territory, over and above the number of seats existing immediately before such delimitation",
+      "summary": "Delimitation Act s.10 repeats it, baseline 'existing immediately before the commencement of this Act', and s.10(b) says 'each State' (UT assemblies covered via Art.334A(b)). No rounding rule anywhere in the three Acts.",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "freeze-2051",
+      "title": "Inter-state shares / readjustment freeze until 2051",
+      "citation": "Arts.55, 81(3) proviso, 82 third proviso, 170(2)-(3), 330 Explanation, 332(3A)-(3B) as amended by 107th Amendment Act ss.3-8",
+      "quote": "for the words and figures 'until the relevant figures for the first census taken after the year 2026 have been published', the words and figures 'until the year 2051' shall be substituted",
+      "summary": "Art.81(3) proviso item (i) (1971 census for inter-state allotment) is NOT amended, only its duration and item (ii). Arts.82/170 item (i): 'on the basis of the 1971 census' replaced by 'in accordance with article 334A'. Unfreezes after 2051 (textual trigger is the year, not a census), reverting to last preceding published census.",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "census-basis",
+      "title": "Intra-state redrawing on latest published census at commencement",
+      "citation": "Art.81(3) proviso item (ii), Art.82 item (ii), Art.170, Art.330 as amended; Delimitation Act ss.2(e),4(b),9(1)",
+      "quote": "latest published census figures available on the date of the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026; Delimitation Act: 'latest census figures' means the latest census figures published as on the date of the commencement of this Act",
+      "summary": "With commencement 12 Dec 2026 this is the 2011 Census (2027 Census unpublished; reference date 1 Mar 2027 per PRS). Each Act keys to its own commencement date.",
+      "label": "CONFIRMED primary (2011 identification: inference from commencement date + PRS)"
+    },
+    {
+      "id": "women-330a-332a",
+      "title": "Women one-third, incl. SC/ST women within SC/ST seats",
+      "citation": "Arts.330A, 332A, 239AA(2)(ba)-(bc) (106th Amendment Act 2023, untouched by 107th); Delimitation Act s.8(c)",
+      "quote": "As nearly as may be, one-third of the total number of seats reserved under clause (2) of article 330 shall be reserved for women belonging to the Scheduled Castes or the Scheduled Tribes; As nearly as may be, one-third (including SC/ST women) of the total seats to be filled by direct election shall be reserved for women",
+      "summary": "Same structure Art.332A for State Assemblies; Art.239AA for Delhi. Delimitation Act s.8(c) operationalises: 'reservation of as nearly as may be, one-third of the total number of seats ... for women, including women belonging to the Scheduled Castes and the Scheduled Tribes'.",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "women-334a",
+      "title": "Women reservation timing, 15 years, rotation",
+      "citation": "Substituted Art.334A (107th Amendment Act s.9)",
+      "quote": "shall take effect after the first delimitation exercise undertaken upon the commencement of the Constitution (One Hundred and Seventh Amendment) Act, 2026; shall cease to have effect on the expiration of a period of fifteen years from the commencement of the Constitution (One Hundred and Sixth Amendment) Act, 2023 unless Parliament may by law extend the period; shall be allotted by rotation in a State or a Union territory, by such authority and in such manner, as Parliament may by law determine",
+      "summary": "Extends coverage to Puducherry and J&K Assemblies. 106th Act commenced 16 Apr 2026 (REPORTED), so 15 years expires c.16 Apr 2041 unless extended - clock runs from 106th commencement, not from first operation. No statutory 2029 date; 2029 is government aim (REPORTED). Existing Houses unaffected until dissolution, Art.334A(4).",
+      "label": "CONFIRMED primary (106th commencement date REPORTED)"
+    },
+    {
+      "id": "commission",
+      "title": "Delimitation Commission composition",
+      "citation": "Delimitation Act ss.3,5",
+      "quote": "one member, who shall be a person who is or has been a Judge of the Supreme Court, to be appointed by the Central Government, as the Chairperson; the Chief Election Commissioner or an Election Commissioner nominated by the Chief Election Commissioner, ex officio; the State Election Commissioner of the State concerned, ex officio",
+      "summary": "Central Govt constitutes 'as soon as may be after commencement' and fixes term (extendable). 5 MPs + 5 MLAs per State as non-voting associate members (s.5). ECI acts for PoK area of J&K when it ceases to be occupied, s.3(4).",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "commission-duties",
+      "title": "Commission determines seats, SC/ST, women rotation",
+      "citation": "Delimitation Act ss.4,8,9",
+      "quote": "by order, determine (a) number of seats in House of the People allocated to each State and Union territory and number reserved for SC/ST; (b) total Assembly seats and SC/ST reserved; (c) reservation of as nearly as may be one-third for women; seats reserved for women shall be allotted by rotation ... as the Commission may deem fit; SC/ST women's seats rotated within SC/ST constituencies",
+      "summary": "Having regard to Arts.81,82,170,239AA(2)(b),(bc),330,330A,332,332A,334A and UT statutes. S.9: compactness, Assembly constituency wholly within one Parliamentary constituency, SC seats where SC proportion comparatively large, ST where largest; draft proposals, objections, public sittings.",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "integral-multiple",
+      "title": "Assembly seats integral multiple of Lok Sabha seats",
+      "citation": "Delimitation Act s.8 first proviso",
+      "quote": "the total number of seats assigned to the Legislative Assembly of any State under this section shall be an integral multiple of the number of seats in the House of the People allocated to that State",
+      "summary": "Conflicts arithmetically with uniform +50% for many States (PRS example: Rajasthan Assembly 200->300, Lok Sabha 25->37.5->38; 300 not multiple of 38). Unresolved on text.",
+      "label": "CONFIRMED primary; conflict identified by PRS"
+    },
+    {
+      "id": "orders-finality",
+      "title": "Orders force of law, court bar",
+      "citation": "Delimitation Act s.11(2); Art.329(a)",
+      "quote": "Upon publication in the Gazette of India, every such order shall have the force of law and shall not be called in question in any court; Art.329(a): validity of any law relating to delimitation of constituencies or allotment of seats ... shall not be called in question in any court",
+      "summary": "Orders laid before Lok Sabha/Assemblies s.11(3); apply to elections after publication, existing Houses unaffected until dissolution s.11(5). Supreme Court in Kishorchandra Rathod (2024) held Art.329 not absolute bar to review for manifest arbitrariness/mala fides (REPORTED).",
+      "label": "CONFIRMED primary (case gloss REPORTED)"
+    },
+    {
+      "id": "scst-formula",
+      "title": "SC/ST reserved seats proportion formula",
+      "citation": "Arts.330(2), 332(3) (existing text); population per amended Art.330 Explanation",
+      "quote": "shall bear, as nearly as may be, the same proportion to the total number of seats allotted to that State or Union territory ... as the population of the Scheduled Castes ... or of the Scheduled Tribes ... bears to the total population",
+      "summary": "Population = latest published census at 107th commencement (2011) until 2051. No literal +50% mandate for reserved counts: counts refixed by proportion applied to enlarged totals, so rise roughly 50%, subject to 'as nearly as may be' integer rounding by Commission. Assam autonomous districts ST floor Art.330(3) untouched.",
+      "label": "CONFIRMED primary (existing Art. text via Constitution; census switch via 107th s.7)"
+    },
+    {
+      "id": "equality-norm",
+      "title": "Population-per-seat equality norm",
+      "citation": "Art.81(2)(a)-(b) (existing text, untouched); Art.170(2)",
+      "quote": "ratio between that number and the population of the State is, so far as practicable, the same for all States; ratio between population of each constituency and seats allotted to it is, so far as practicable, the same throughout the State",
+      "summary": "Inter-state limb suspended in effect by 1971/2051 freeze + uniform 50%; intra-state limb operative on 2011 figures. States <=6 million exempt from Art.81(2)(a).",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "ut-provisions",
+      "title": "UT assemblies: Delhi, Puducherry, J&K",
+      "citation": "UT Laws (Amendment) Act ss.6,7,11,15-16,18-24",
+      "quote": "Puducherry Assembly: such number as determined by Delimitation Commission, not less than thirty; nominated increased to five, two women, after readjustment. Delhi: not less than seventy. J&K: not less than one hundred and fourteen; 24 seats for PoK area remain vacant and not counted; nominated under ss.15/15A increased to three after readjustment",
+      "summary": "Women reservation manner via delimitation law + Art.334A (Govt of UT Act s.3A(3), J&K Reorganisation Act s.14A(3) as amended). Readjustment freeze until 2051 in each UT statute. Exact UT Assembly totals left to Commission (floors = current elected strengths, so +50% must be applied by Commission under Art.334A).",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "art54-55",
+      "title": "Presidential election State definition",
+      "citation": "107th Amendment Act ss.2-3 (Arts.54,55)",
+      "quote": "In this article and in article 55, 'State' includes the Union territory of Jammu and Kashmir, the National Capital Territory of Delhi and the Union territory of Puducherry; Art.55 freeze until 2051",
+      "summary": "Formula-bearing for Presidential election vote values.",
+      "label": "CONFIRMED primary"
+    },
+    {
+      "id": "ratification",
+      "title": "Ratification and Kerala rejection",
+      "citation": "Art.368(2) proviso; PIB release 12 Dec 2026; press reporting",
+      "quote": "ratification resolutions by 14 State Legislatures were received on 11th December, 2026; as on 12 Dec, 22 States/UTs (21 States + Delhi) listed by Rajya Sabha Secretariat via PIB",
+      "summary": "Kerala Assembly rejected ratification 10 Dec 2026, UDF+LDF against, 3 BJP MLAs for (REPORTED, PTI/Indian Express via secondary). Rejection does not block once >=14 ratify.",
+      "label": "REPORTED (PIB list primary-official)"
+    }
+  ],
+  "seat_scenarios": {
+    "ceiling": {
+      "total": 850,
+      "states": 815,
+      "uts": 35
+    },
+    "government": {
+      "total": 816,
+      "states": 789,
+      "uts": 27,
+      "per_state": {
+        "Andhra Pradesh": 38,
+        "Arunachal Pradesh": 3,
+        "Assam": 21,
+        "Bihar": 60,
+        "Chhattisgarh": 16,
+        "Goa": 3,
+        "Gujarat": 39,
+        "Haryana": 15,
+        "Himachal Pradesh": 6,
+        "Jharkhand": 21,
+        "Karnataka": 42,
+        "Kerala": 30,
+        "Madhya Pradesh": 43,
+        "Maharashtra": 72,
+        "Manipur": 3,
+        "Meghalaya": 3,
+        "Mizoram": 2,
+        "Nagaland": 2,
+        "Odisha": 31,
+        "Punjab": 20,
+        "Rajasthan": 38,
+        "Sikkim": 2,
+        "Tamil Nadu": 59,
+        "Telangana": 26,
+        "Tripura": 3,
+        "Uttar Pradesh": 120,
+        "Uttarakhand": 8,
+        "West Bengal": 63,
+        "Andaman and Nicobar Islands": 1,
+        "Chandigarh": 2,
+        "Dadra and Nagar Haveli and Daman and Diu": 2,
+        "Jammu and Kashmir": 7,
+        "Ladakh": 1,
+        "Lakshadweep": 1,
+        "NCT of Delhi": 11,
+        "Puducherry": 2
+      },
+      "source": "Law Minister Arjun Ram Meghwal state-wise list/map posted 28 Nov 2026, as reported (anine.ws table 28 Nov 2026; vettrithalapathy.com table 28 Nov 2026); sums verified 789+27=816",
+      "label": "REPORTED"
+    },
+    "prs": {
+      "total": 824,
+      "rule": "Every State/UT current seats x1.5, odd-seat half rounded UP to next whole seat (PRS Issues for Consideration, 30 Nov 2026, Table 1 note: total 824 rather than 814.5)",
+      "per_state": {
+        "Andhra Pradesh": 38,
+        "Arunachal Pradesh": 3,
+        "Assam": 21,
+        "Bihar": 60,
+        "Chhattisgarh": 17,
+        "Goa": 3,
+        "Gujarat": 39,
+        "Haryana": 15,
+        "Himachal Pradesh": 6,
+        "Jharkhand": 21,
+        "Karnataka": 42,
+        "Kerala": 30,
+        "Madhya Pradesh": 44,
+        "Maharashtra": 72,
+        "Manipur": 3,
+        "Meghalaya": 3,
+        "Mizoram": 2,
+        "Nagaland": 2,
+        "Odisha": 32,
+        "Punjab": 20,
+        "Rajasthan": 38,
+        "Sikkim": 2,
+        "Tamil Nadu": 59,
+        "Telangana": 26,
+        "Tripura": 3,
+        "Uttar Pradesh": 120,
+        "Uttarakhand": 8,
+        "West Bengal": 63,
+        "Andaman and Nicobar Islands": 2,
+        "Chandigarh": 2,
+        "Dadra and Nagar Haveli and Daman and Diu": 3,
+        "Jammu and Kashmir": 8,
+        "Ladakh": 2,
+        "Lakshadweep": 2,
+        "NCT of Delhi": 11,
+        "Puducherry": 2
+      },
+      "label": "REPORTED (PRS analysis)"
+    },
+    "exact_fifty_percent": {
+      "total": 814.5,
+      "note": "543 x 1.5; 19 of 36 States/UTs have odd current seats, each producing a half-seat"
+    }
+  },
+  "ambiguity_notes": [
+    "ROUNDING SILENT: no rounding/fraction/nearest-seat rule in any of the three Acts (full-text search: no 'round' or 'fraction'). Half-seat resolution left to Delimitation Commission under ss.8/10. Government 816 rounds some down (MP 43.5->43, Odisha 31.5->31, Chhattisgarh 16.5->16, J&K 7.5->7), keeps DNHDD at 2 (exact 3) and ANI/Ladakh/Lakshadweep at 1 (exact 1.5), while raising other 1-seat units to 2 - no stated principle reconciles this with 'increase of fifty per cent in each State and Union territory'. PRS 824 rounds every half up. Neither is statutory.",
+    "INTEGRAL-MULTIPLE CONFLICT: Delimitation Act s.8 first proviso (Assembly = integral multiple of Lok Sabha seats) is arithmetically incompatible with uniform +50% in both Houses for many States (PRS Rajasthan example). Acts give no priority rule; s.10 opens 'Notwithstanding anything contained in this Act' which may subordinate s.8 proviso, but this is inference, not stated.",
+    "BASELINE MISMATCH: Art.334A baseline 'existing immediately before such delimitation' vs Delimitation Act s.10 'existing immediately before commencement of this Act' - identical only if no seat change intervenes.",
+    "S.10(b) SCOPE: Delimitation Act s.10(b) 50% Assembly increase says 'each State'; UT Assemblies rely on Art.334A(1)(b) ('each State and Union territory') plus UT Act floors. Commission authority over UT Assembly totals via s.8 read with UT statutes.",
+    "CENSUS KEY DATES: 107th Amendment, Delimitation Act and UT Act each key 'latest published census' to their own commencement; all reported commenced 12 Dec 2026 so all = 2011, but texts do not name 2011.",
+    "WOMEN 15-YEAR CLOCK: runs from commencement of 106th Amendment Act (16 Apr 2026 REPORTED), expiring c.Apr 2041, regardless of when reservation first operates; extension only by Parliament law.",
+    "UNFREEZE TRIGGER: 'until the year 2051' / 'after the year 2051' - year-based, not census-publication-based; precise readjustment duty/timing after 2051 left to Arts.82/170 general census readjustment.",
+    "SC/ST AND WOMEN INTEGER ROUNDING: governed only by 'as nearly as may be' (Arts.330(2),332(3),330A,332A; Delimitation Act s.8(c)); tie-breaking (up vs down at .5) unspecified, Commission decides.",
+    "ASSEMBLY ODD SEATS: same half-seat silence applies to every State/UT Assembly total; nominated members (Puducherry, J&K) excluded/included in 'total number of seats' not specified in Art.334A.",
+    "ENACTED TITLES: Bills were Delimitation (Second) Bill and UT Laws (Amendment) Second Bill; enacted short titles drop '(Second)': Delimitation Act, 2026 (No.23 of 2026), Union Territories Laws (Amendment) Act, 2026 (No.22 of 2026). Some PIB/press releases still say '(Second) Act' - cite enacted titles."
+  ],
+  "commencement": {
+    "assent": "2026-12-12",
+    "status": "All three Acts reported brought into force 12 Dec 2026 by separate Gazette notifications (PTI/Live Law/IANS, REPORTED; primary commencement notifications not obtained). In force: ceilings, 2051 freeze, census basis locked to latest published at commencement (2011), Commission to be constituted 'as soon as may be'. Pending: Commission constitution/term, s.8/s.9 orders, women's reservation operation (after first delimitation), application to elections only after order publication and dissolution of existing Houses. 2029 operation envisaged by government (REPORTED), not statutory."
+  }
+}

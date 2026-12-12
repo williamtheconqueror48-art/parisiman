@@ -1,0 +1,6 @@
+name = "parisiman-formalisation"
+version = "0.1.0"
+defaultTargets = ["Parisiman"]
+
+[[lean_lib]]
+name = "Parisiman"
